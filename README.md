@@ -2,7 +2,7 @@
 
 YADAM is a local prototype for automating the first assessment of an automobile insurance claim. A user uploads a claim folder containing a declaration and vehicle-damage photos. The system extracts the declaration, checks consistency, analyzes the photos for fraud signals, estimates repair costs, and returns an explainable recommendation.
 
-![Example generated claim declaration](declaration_generator/samples/img_00001.png)
+![Example generated claim declaration](readme_img.jpeg)
 
 The generator now creates the declaration as a PDF. The image above is a visual preview of a generated handwritten form.
 
@@ -189,6 +189,14 @@ The main upload endpoint is `POST /api/claims/process-folder`. The React fronten
 ## Synthetic fixtures and targeted checks
 
 The official synthetic cases are restored under `data/synthetic-dataset/`. They cover a covered claim, an ambiguous claim requiring human review, a high-risk claim, and a non-covered mechanical-failure claim. The expected outcomes are recorded in `expected-results.json`.
+
+Run the official four-case evaluator and its perturbation test with:
+
+```powershell
+uv run python scripts/run_synthetic_evaluation.py
+```
+
+The command reports the expected and actual decision, route, fraud score, cited evidence IDs, and pass/fail status. It also writes the machine-readable report to `results/synthetic-evaluation.json`. The evaluator uses the structured official fixtures and does not require OCR or the YOLO model.
 
 After making changes, run the lightweight checks:
 
