@@ -260,3 +260,8 @@ cd ..
 - Persistence is file-based JSON, not a production database.
 - The fraud score is a screening signal, not a legal or final underwriting decision.
 - Final claim approval remains subject to authorized human review.
+
+## Team Members
+
+Adam KHALD
+Yassine MOKHASS
