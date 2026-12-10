@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="web_app/src/assets/hero.png" width="120" alt="YADAM project mark">
+</p>
+
 # YADAM — Automated Car-Claim Assessment
 
 YADAM is a local prototype for automating the first assessment of an automobile insurance claim. A user uploads a claim folder containing a declaration and vehicle-damage photos. The system extracts the declaration, checks consistency, analyzes the photos for fraud signals, estimates repair costs, and returns an explainable recommendation.
@@ -43,6 +47,20 @@ Explainable decision referencing evidence IDs
 Save ClaimRecord and display it in the web interface
 ```
 
+```mermaid
+flowchart TD
+    A[Upload claim folder] --> B[Validate files and identify declaration/photos]
+    B --> C[GLM-OCR: text extraction + structured fields]
+    C --> D[Policy and vehicle registry check]
+    C --> E[Fraud detector: form consistency + photo metadata + damage alignment]
+    C --> F[YOLO damage detection + repair-cost estimation]
+    D --> G[EvidenceStore: stable evidence IDs and consistency status]
+    E --> G
+    F --> G
+    G --> H[Explainable decision referencing evidence IDs]
+    H --> I[Save ClaimRecord and display it in the web interface]
+```
+
 ## Evidence and explainability
 
 Each processed claim contains an `evidenceStore` that is validated before the claim is saved. Evidence IDs are deterministic within each evidence category, for example:
@@ -57,6 +75,17 @@ ev-fraud-ind-unmatched-policy
 The store records the source type, source reference, claim, confidence, and structured attributes. It also contains the normalized fraud score and consistency status. Decision fields such as `supportingEvidence` and `evidenceIds` contain these IDs instead of free-text evidence, so the interface or an auditor can resolve every decision explanation back to its source.
 
 The canonical implementation is in `src/axa_yadam/evidence_store.py`, and the JSON contract is in `contracts/evidence-store.schema.json`.
+
+```mermaid
+flowchart LR
+    A[Form fields] --> E[EvidenceStore]
+    B[Policy clauses] --> E
+    C[Fraud signals] --> E
+    D[Damage results] --> E
+    E --> F[Stable evidence IDs]
+    F --> G[Explainable decision]
+    F --> H[Auditor traceability]
+```
 
 ## Fraud detection
 
@@ -82,6 +111,20 @@ The fraud detector is rule-based and explainable. It does not claim that a signa
 - Damage appears in a zone that was not declared on the form.
 
 The final fraud score is normalized to `0–100` and includes per-criterion details and human-readable indicators.
+
+```mermaid
+flowchart LR
+    A[Structured claim] --> B[Form consistency]
+    C[Damage photos] --> D[Photo metadata]
+    C --> E[Damage alignment]
+    B --> F[Explainable fraud-risk score]
+    D --> F
+    E --> F
+    F --> G{Decision route}
+    G -->|Low risk| H[Automatic]
+    G -->|Ambiguous| I[Human review]
+    G -->|High risk| J[Fraud review]
+```
 
 ## Project structure
 
@@ -151,6 +194,10 @@ Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 ## Upload format
 
 A claim folder should contain one declaration and one or more damage photos:
+
+<p align="center">
+  <img src="declaration_generator/template.png" width="520" alt="Blank automobile claim declaration template">
+</p>
 
 ```text
 claim_001/
