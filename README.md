@@ -14,6 +14,7 @@ The generator now creates the declaration as a PDF. The image above is a visual 
 - Uses the vehicle-damage YOLO model to detect visible damage and estimate repair cost in DH.
 - Sends the extracted fields and damage photos to the fraud detector.
 - Checks policy and vehicle information against `base_assurance.csv`.
+- Builds a validated `EvidenceStore` containing every extracted field, policy result, fraud signal, and damage result.
 - Produces `COVERED`, `NOT COVERED`, or `HUMAN REVIEW`.
 - Saves processed claims and activity events locally.
 
@@ -33,11 +34,29 @@ GLM-OCR: text extraction + structured fields
         +--> YOLO damage detection + repair-cost estimation
         |
         v
-Explainable decision
+EvidenceStore: stable evidence IDs and consistency status
+        |
+        v
+Explainable decision referencing evidence IDs
         |
         v
 Save ClaimRecord and display it in the web interface
 ```
+
+## Evidence and explainability
+
+Each processed claim contains an `evidenceStore` that is validated before the claim is saved. Evidence IDs are deterministic within each evidence category, for example:
+
+```text
+ev-form-num-police
+ev-contract-c-01
+ev-image-damage-summary
+ev-fraud-ind-unmatched-policy
+```
+
+The store records the source type, source reference, claim, confidence, and structured attributes. It also contains the normalized fraud score and consistency status. Decision fields such as `supportingEvidence` and `evidenceIds` contain these IDs instead of free-text evidence, so the interface or an auditor can resolve every decision explanation back to its source.
+
+The canonical implementation is in `src/axa_yadam/evidence_store.py`, and the JSON contract is in `contracts/evidence-store.schema.json`.
 
 ## Fraud detection
 
@@ -70,6 +89,7 @@ The final fraud score is normalized to `0–100` and includes per-criterion deta
 src/axa_yadam/                 Python API and orchestration
   server.py                    HTTP API on port 8000
   pipeline.py                  Complete claim-processing pipeline
+  evidence_store.py            Validated evidence boundary and stable IDs
   db.py                        Local JSON/CSV persistence and policy lookup
 
 fraud_detector/                Form, metadata, and damage-consistency rules
@@ -80,6 +100,9 @@ web_app/                       React/Vite user interface
 base_assurance.csv             Policy and vehicle registry
 claims_db.json                 Saved claim records
 activity_db.jsonl              Processing activity history
+data/synthetic-dataset/        Official synthetic claims, policies, and expected results
+data/sample-claim/             Official sample claim and evidence fixture
+contracts/                     EvidenceStore JSON schema
 ```
 
 ## Requirements
@@ -162,6 +185,19 @@ PUT  /api/claims/{claim_id}
 ```
 
 The main upload endpoint is `POST /api/claims/process-folder`. The React frontend handles base64 encoding and sends the complete folder bundle to the Python backend.
+
+## Synthetic fixtures and targeted checks
+
+The official synthetic cases are restored under `data/synthetic-dataset/`. They cover a covered claim, an ambiguous claim requiring human review, a high-risk claim, and a non-covered mechanical-failure claim. The expected outcomes are recorded in `expected-results.json`.
+
+After making changes, run the lightweight checks:
+
+```powershell
+uv run python -m compileall -q src
+cd web_app
+npm run build
+cd ..
+```
 
 ## Prototype limitations
 
