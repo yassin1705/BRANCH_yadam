@@ -1,0 +1,670 @@
+{
+ "id": "img_00029",
+ "claim_id": "CLM-0029",
+ "relations": {
+  "claim_id": "CLM-0029",
+  "policy_id": "POL-0004",
+  "insured_id": "INS-0002",
+  "vehicle_id": "VEH-0004",
+  "driver_id": "DRV-0023"
+ },
+ "image": "images/img_00029.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "MOUSSAOUI Hind",
+  "num_police": "RM2022751332",
+  "immatriculation": "89039-J-39",
+  "marque": "Renault Megane",
+  "tel_assure": "06.83.86.37.94",
+  "date_heure_accident": "21/04/2025 - 18:58",
+  "date_mise_circulation": "08/03/2020",
+  "tel_conducteur": "07 76 94 53 14",
+  "num_permis": "58/355709",
+  "validite_permis": "13/11/2030",
+  "permis_expire": false,
+  "lieu_accident": "Bd Mohammed V, Khouribga",
+  "nature_sinistre": "collision",
+  "points_de_choc": [
+   "ARRIERE"
+  ],
+  "circonstances": "En voulant me garer, un autre véhicule m'a percuté à l'arrière. Le conducteur a reconnu les faits sur place.",
+  "premiere_declaration": "non",
+  "type_declaration": "intermediaire",
+  "conducteur_blesse": "oui",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "non",
+  "constat_amiable": "oui",
+  "constat_police": "oui",
+  "pv_police": "non",
+  "recepisse": "non",
+  "appel_assistance": "oui",
+  "appel_remorquage": "oui",
+  "assistance_precision": "Saham Assistance",
+  "remorquage_precision": "RMA Assistance"
+ },
+ "writer": {
+  "font": "IndieFlower-Regular.ttf",
+  "color": [
+   22,
+   22,
+   28
+  ],
+  "size_mult": 1.1,
+  "mark": "x",
+  "zone_mark": "scribble"
+ },
+ "augmentation": {},
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "MOUSSAOUI Hind",
+   "bbox": [
+    167,
+    264,
+    382,
+    42
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "RM2022751332",
+   "bbox": [
+    723,
+    266,
+    290,
+    37
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "89039-J-39",
+   "bbox": [
+    1286,
+    270,
+    192,
+    38
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Renault Megane",
+   "bbox": [
+    165,
+    392,
+    328,
+    69
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "06.83.86.37.94",
+   "bbox": [
+    722,
+    404,
+    246,
+    32
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "08/03/2020",
+   "bbox": [
+    1285,
+    391,
+    211,
+    39
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "07 76 94 53 14",
+   "bbox": [
+    164,
+    589,
+    237,
+    34
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "58/355709",
+   "bbox": [
+    724,
+    587,
+    178,
+    39
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "13/11/2030",
+   "bbox": [
+    1525,
+    586,
+    157,
+    35
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Bd Mohammed V, Khouribga",
+   "bbox": [
+    164,
+    765,
+    509,
+    55
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "21/04/2025 - 18:58",
+   "bbox": [
+    722,
+    763,
+    361,
+    44
+   ]
+  },
+  {
+   "field": "assistance_precision",
+   "kind": "text",
+   "text": "Saham Assistance",
+   "bbox": [
+    1011,
+    1778,
+    407,
+    46
+   ]
+  },
+  {
+   "field": "remorquage_precision",
+   "kind": "text",
+   "text": "RMA Assistance",
+   "bbox": [
+    1012,
+    1918,
+    340,
+    44
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "En voulant me garer, un autre véhicule m'a percuté à l'arrière. Le conducteur a",
+   "bbox": [
+    166,
+    1339,
+    1639,
+    62
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "reconnu les faits sur place.",
+   "bbox": [
+    166,
+    1380,
+    581,
+    56
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "En voulant me garer, un autre véhicule m'a percuté à l'arrière. Le conducteur a reconnu les faits sur place.",
+   "bbox": [
+    166,
+    1339,
+    1639,
+    97
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    160,
+    894,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    160,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    160,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": true,
+   "bbox": [
+    157,
+    1002,
+    33,
+    28
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    720,
+    894,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    720,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    720,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    720,
+    1004,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    222,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    456,
+    1200,
+    33,
+    33
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": true,
+   "bbox": [
+    719,
+    1146,
+    30,
+    34
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": false,
+   "bbox": [
+    720,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    512,
+    1518,
+    27,
+    31
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    626,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1290,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1398,
+    1514,
+    32,
+    30
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    616,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    724,
+    1574,
+    36,
+    34
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1558,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1666,
+    1575,
+    38,
+    37
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    496,
+    1731,
+    28,
+    27
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    600,
+    1734,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    517,
+    1790,
+    28,
+    28
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    622,
+    1794,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    658,
+    1854,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    753,
+    1854,
+    33,
+    33
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    840,
+    1916,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    941,
+    1916,
+    31,
+    33
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1356,
+    1704,
+    32,
+    32
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1476,
+    1708,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1392,
+    1850,
+    30,
+    35
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1508,
+    1856,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": false,
+   "bbox": [
+    1444,
+    834,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1444,
+    966,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": true,
+   "bbox": [
+    1424,
+    882,
+    60,
+    84
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1600,
+    882,
+    64,
+    84
+   ]
+  }
+ ]
+}

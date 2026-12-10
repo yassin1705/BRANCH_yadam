@@ -1,0 +1,653 @@
+{
+ "id": "img_00026",
+ "claim_id": "CLM-0026",
+ "relations": {
+  "claim_id": "CLM-0026",
+  "policy_id": "POL-0005",
+  "insured_id": "INS-0003",
+  "vehicle_id": "VEH-0005",
+  "driver_id": "DRV-0003"
+ },
+ "image": "images/img_00026.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "Mehdi SLAOUI",
+  "num_police": "RM2025741390",
+  "immatriculation": "10016-B-48",
+  "marque": "Dacia Sandero",
+  "tel_assure": "07 42 35 11 61",
+  "date_heure_accident": "09/03/2025 à 07:41",
+  "date_mise_circulation": "27/06/2012",
+  "tel_conducteur": "0742351161",
+  "num_permis": "36/888539",
+  "validite_permis": "15/02/2030",
+  "permis_expire": false,
+  "lieu_accident": "Route N1, Tétouan",
+  "nature_sinistre": "collision",
+  "points_de_choc": [
+   "GAUCHE",
+   "ARRIERE"
+  ],
+  "circonstances": "En voulant me garer, un autre véhicule m'a percuté sur le côté gauche et à l'arrière. Le conducteur a reconnu les faits sur place.",
+  "premiere_declaration": "non",
+  "type_declaration": "intermediaire",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "oui",
+  "constat_police": "oui",
+  "pv_police": "oui",
+  "recepisse": "non",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "Kalam-Regular.ttf",
+  "color": [
+   22,
+   22,
+   28
+  ],
+  "size_mult": 1.11,
+  "mark": "scribble",
+  "zone_mark": "hatch"
+ },
+ "augmentation": {
+  "mode": "photo",
+  "angle": 2.52,
+  "jpeg_quality": 47
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "Mehdi SLAOUI",
+   "bbox": [
+    140,
+    300,
+    282,
+    56
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "RM2025741390",
+   "bbox": [
+    708,
+    262,
+    287,
+    57
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "10016-B-48",
+   "bbox": [
+    1275,
+    226,
+    215,
+    50
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Dacia Sandero",
+   "bbox": [
+    148,
+    425,
+    275,
+    64
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "07 42 35 11 61",
+   "bbox": [
+    713,
+    394,
+    284,
+    60
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "27/06/2012",
+   "bbox": [
+    1280,
+    361,
+    209,
+    56
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "0742351161",
+   "bbox": [
+    157,
+    640,
+    185,
+    45
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "36/888539",
+   "bbox": [
+    722,
+    602,
+    191,
+    50
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "15/02/2030",
+   "bbox": [
+    1528,
+    552,
+    170,
+    45
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Route N1, Tétouan",
+   "bbox": [
+    167,
+    810,
+    334,
+    70
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "09/03/2025 à 07:41",
+   "bbox": [
+    730,
+    765,
+    380,
+    71
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "En voulant me garer, un autre véhicule m'a percuté sur le côté gauche et à l'arrière. Le",
+   "bbox": [
+    205,
+    1294,
+    1637,
+    186
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "conducteur a reconnu les faits sur place.",
+   "bbox": [
+    207,
+    1397,
+    791,
+    114
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "En voulant me garer, un autre véhicule m'a percuté sur le côté gauche et à l'arrière. Le conducteur a reconnu les faits sur place.",
+   "bbox": [
+    205,
+    1294,
+    1638,
+    217
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    170,
+    961,
+    26,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    172,
+    1000,
+    26,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    174,
+    1037,
+    26,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": true,
+   "bbox": [
+    175,
+    1073,
+    28,
+    28
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    734,
+    922,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    736,
+    961,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    738,
+    998,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    739,
+    1034,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    250,
+    1276,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    488,
+    1259,
+    32,
+    31
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": true,
+   "bbox": [
+    740,
+    1187,
+    31,
+    29
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": false,
+   "bbox": [
+    749,
+    1241,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    556,
+    1567,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    668,
+    1558,
+    32,
+    32
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1327,
+    1510,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1437,
+    1501,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    662,
+    1619,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    775,
+    1608,
+    32,
+    29
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1591,
+    1547,
+    29,
+    32
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1705,
+    1542,
+    24,
+    26
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    550,
+    1783,
+    39,
+    33
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    654,
+    1776,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    575,
+    1838,
+    30,
+    31
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    679,
+    1834,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    717,
+    1887,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    818,
+    1883,
+    25,
+    25
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    899,
+    1938,
+    25,
+    25
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    993,
+    1924,
+    38,
+    36
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1405,
+    1694,
+    24,
+    26
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1514,
+    1682,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1443,
+    1837,
+    24,
+    25
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1551,
+    1829,
+    29,
+    30
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": true,
+   "bbox": [
+    1455,
+    799,
+    200,
+    62
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1460,
+    933,
+    200,
+    62
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": true,
+   "bbox": [
+    1437,
+    859,
+    63,
+    89
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1612,
+    846,
+    66,
+    90
+   ]
+  }
+ ]
+}

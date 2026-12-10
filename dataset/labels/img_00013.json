@@ -1,0 +1,641 @@
+{
+ "id": "img_00013",
+ "claim_id": "CLM-0013",
+ "relations": {
+  "claim_id": "CLM-0013",
+  "policy_id": "POL-0013",
+  "insured_id": "INS-0009",
+  "vehicle_id": "VEH-0013",
+  "driver_id": "DRV-0009"
+ },
+ "image": "images/img_00013.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "SLAOUI Loubna",
+  "num_police": "2023/1744682",
+  "immatriculation": "80457-H-15",
+  "marque": "Kia Rio",
+  "tel_assure": "0753287101",
+  "date_heure_accident": "23/05/2024 13h51",
+  "date_mise_circulation": "12/08/2018",
+  "tel_conducteur": "0753287101",
+  "num_permis": "06/890870",
+  "validite_permis": "27/08/2031",
+  "permis_expire": false,
+  "lieu_accident": "Av. Moulay Youssef, Oujda",
+  "nature_sinistre": "bris_de_glace",
+  "points_de_choc": [
+   "AVANT"
+  ],
+  "circonstances": "La lunette arrière s'est brisée subitement alors que le véhicule était en stationnement.",
+  "premiere_declaration": "oui",
+  "type_declaration": "intermediaire",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "non",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "non",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "PatrickHand-Regular.ttf",
+  "color": [
+   25,
+   45,
+   165
+  ],
+  "size_mult": 0.93,
+  "mark": "tick",
+  "zone_mark": "hatch"
+ },
+ "augmentation": {
+  "mode": "photo",
+  "angle": 0.27,
+  "jpeg_quality": 36
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "SLAOUI Loubna",
+   "bbox": [
+    227,
+    276,
+    235,
+    37
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "2023/1744682",
+   "bbox": [
+    755,
+    286,
+    221,
+    40
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "80457-H-15",
+   "bbox": [
+    1290,
+    299,
+    183,
+    33
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Kia Rio",
+   "bbox": [
+    228,
+    400,
+    107,
+    36
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "0753287101",
+   "bbox": [
+    756,
+    410,
+    188,
+    35
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "12/08/2018",
+   "bbox": [
+    1292,
+    419,
+    183,
+    38
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "0753287101",
+   "bbox": [
+    229,
+    592,
+    163,
+    30
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "06/890870",
+   "bbox": [
+    758,
+    601,
+    143,
+    33
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "27/08/2031",
+   "bbox": [
+    1519,
+    615,
+    158,
+    32
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Av. Moulay Youssef, Oujda",
+   "bbox": [
+    229,
+    759,
+    381,
+    51
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "23/05/2024 13h51",
+   "bbox": [
+    756,
+    766,
+    285,
+    42
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "La lunette arrière s'est brisée subitement alors que le véhicule était en stationnement.",
+   "bbox": [
+    231,
+    1304,
+    1360,
+    87
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "La lunette arrière s'est brisée subitement alors que le véhicule était en stationnement.",
+   "bbox": [
+    231,
+    1304,
+    1360,
+    87
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    225,
+    877,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    225,
+    914,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    225,
+    949,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    226,
+    983,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": true,
+   "bbox": [
+    754,
+    877,
+    30,
+    35
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    755,
+    925,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    756,
+    960,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    756,
+    994,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    282,
+    1176,
+    27,
+    30
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    510,
+    1186,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": true,
+   "bbox": [
+    752,
+    1131,
+    32,
+    35
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": false,
+   "bbox": [
+    757,
+    1192,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    561,
+    1487,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    667,
+    1474,
+    35,
+    39
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1299,
+    1503,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1406,
+    1502,
+    26,
+    28
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    660,
+    1547,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    768,
+    1541,
+    27,
+    32
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1555,
+    1562,
+    28,
+    32
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1664,
+    1570,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    549,
+    1695,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    645,
+    1688,
+    31,
+    35
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    570,
+    1753,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    666,
+    1747,
+    32,
+    34
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    701,
+    1814,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    797,
+    1814,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    874,
+    1878,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    970,
+    1876,
+    28,
+    29
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1369,
+    1689,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1475,
+    1682,
+    32,
+    36
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1402,
+    1833,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1506,
+    1828,
+    31,
+    35
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": false,
+   "bbox": [
+    1443,
+    844,
+    191,
+    50
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1444,
+    972,
+    191,
+    50
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": false,
+   "bbox": [
+    1424,
+    890,
+    58,
+    83
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": true,
+   "bbox": [
+    1592,
+    894,
+    61,
+    83
+   ]
+  }
+ ]
+}

@@ -1,0 +1,639 @@
+{
+ "id": "img_00011",
+ "claim_id": "CLM-0011",
+ "relations": {
+  "claim_id": "CLM-0011",
+  "policy_id": "POL-0011",
+  "insured_id": "INS-0007",
+  "vehicle_id": "VEH-0011",
+  "driver_id": "DRV-0007"
+ },
+ "image": "images/img_00011.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "EL KHATIB Driss",
+  "num_police": "2022/4240180",
+  "immatriculation": "61332-D-40",
+  "marque": "Dacia Sandero",
+  "tel_assure": "06 50 30 56 41",
+  "date_heure_accident": "04/03/2025 14:08",
+  "date_mise_circulation": "13/04/2015",
+  "tel_conducteur": "06 50 30 56 41",
+  "num_permis": "45/335113",
+  "validite_permis": "16/04/2028",
+  "permis_expire": false,
+  "lieu_accident": "Carrefour Bab Doukkala, Safi",
+  "nature_sinistre": "autres",
+  "points_de_choc": [],
+  "circonstances": "Un objet tombé d'un camion devant moi a endommagé mon véhicule.",
+  "premiere_declaration": "oui",
+  "type_declaration": "intermediaire",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "non",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "non",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "IndieFlower-Regular.ttf",
+  "color": [
+   25,
+   45,
+   165
+  ],
+  "size_mult": 1.09,
+  "mark": "x",
+  "zone_mark": "cross"
+ },
+ "augmentation": {
+  "mode": "scan",
+  "angle": -0.63,
+  "jpeg_quality": 66
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "EL KHATIB Driss",
+   "bbox": [
+    172,
+    260,
+    341,
+    47
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "2022/4240180",
+   "bbox": [
+    719,
+    264,
+    253,
+    44
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "61332-D-40",
+   "bbox": [
+    1275,
+    274,
+    218,
+    39
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Dacia Sandero",
+   "bbox": [
+    167,
+    386,
+    306,
+    45
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "06 50 30 56 41",
+   "bbox": [
+    718,
+    394,
+    277,
+    41
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "13/04/2015",
+   "bbox": [
+    1273,
+    396,
+    198,
+    44
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "06 50 30 56 41",
+   "bbox": [
+    165,
+    580,
+    243,
+    37
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "45/335113",
+   "bbox": [
+    717,
+    586,
+    162,
+    40
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "16/04/2028",
+   "bbox": [
+    1509,
+    595,
+    163,
+    35
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Carrefour Bab Doukkala, Safi",
+   "bbox": [
+    164,
+    758,
+    490,
+    42
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "04/03/2025 14:08",
+   "bbox": [
+    714,
+    749,
+    311,
+    49
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "Un objet tombé d'un camion devant moi a endommagé mon véhicule.",
+   "bbox": [
+    165,
+    1319,
+    1412,
+    99
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "Un objet tombé d'un camion devant moi a endommagé mon véhicule.",
+   "bbox": [
+    165,
+    1319,
+    1412,
+    99
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    158,
+    879,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    158,
+    916,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    158,
+    952,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    157,
+    987,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    712,
+    885,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    711,
+    922,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    711,
+    958,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": true,
+   "bbox": [
+    710,
+    988,
+    32,
+    30
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    208,
+    1185,
+    41,
+    33
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    451,
+    1192,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": true,
+   "bbox": [
+    704,
+    1143,
+    31,
+    28
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": false,
+   "bbox": [
+    708,
+    1195,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    499,
+    1499,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    608,
+    1496,
+    34,
+    32
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1268,
+    1508,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1374,
+    1509,
+    30,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    601,
+    1559,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    711,
+    1556,
+    27,
+    28
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1529,
+    1561,
+    29,
+    33
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1645,
+    1571,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    483,
+    1712,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    577,
+    1708,
+    38,
+    33
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    504,
+    1772,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    600,
+    1766,
+    35,
+    32
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    640,
+    1833,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    741,
+    1834,
+    28,
+    27
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    819,
+    1896,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    914,
+    1887,
+    38,
+    41
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1337,
+    1696,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1442,
+    1685,
+    39,
+    38
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1369,
+    1843,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1474,
+    1840,
+    36,
+    36
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": false,
+   "bbox": [
+    1427,
+    833,
+    198,
+    50
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1426,
+    964,
+    198,
+    50
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": false,
+   "bbox": [
+    1407,
+    881,
+    60,
+    84
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1581,
+    883,
+    64,
+    84
+   ]
+  }
+ ]
+}

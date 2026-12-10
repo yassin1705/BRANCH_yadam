@@ -1,0 +1,649 @@
+{
+ "id": "img_00024",
+ "claim_id": "CLM-0024",
+ "relations": {
+  "claim_id": "CLM-0024",
+  "policy_id": "POL-0024",
+  "insured_id": "INS-0020",
+  "vehicle_id": "VEH-0024",
+  "driver_id": "DRV-0020"
+ },
+ "image": "images/img_00024.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "Nabil BENNANI",
+  "num_police": "2022/8190929",
+  "immatriculation": "17728-H-69",
+  "marque": "Volkswagen Polo",
+  "tel_assure": "0632677360",
+  "date_heure_accident": "03-10-2024 à 08:08",
+  "date_mise_circulation": "28-08-2013",
+  "tel_conducteur": "0632677360",
+  "num_permis": "74/810250",
+  "validite_permis": "30-09-2029",
+  "permis_expire": false,
+  "lieu_accident": "Bd Abdelmoumen, Tanger",
+  "nature_sinistre": "autres",
+  "points_de_choc": [
+   "GAUCHE",
+   "ARRIERE"
+  ],
+  "circonstances": "Mon véhicule a été endommagé par la chute d'un panneau pendant une forte tempête.",
+  "premiere_declaration": "oui",
+  "type_declaration": "intermediaire",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "non",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "non",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "ReenieBeanie.ttf",
+  "color": [
+   18,
+   38,
+   140
+  ],
+  "size_mult": 1.05,
+  "mark": "x",
+  "zone_mark": "cross"
+ },
+ "augmentation": {},
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "Nabil BENNANI",
+   "bbox": [
+    167,
+    256,
+    371,
+    55
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "2022/8190929",
+   "bbox": [
+    726,
+    266,
+    300,
+    41
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "17728-H-69",
+   "bbox": [
+    1290,
+    273,
+    234,
+    51
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Volkswagen Polo",
+   "bbox": [
+    167,
+    384,
+    349,
+    67
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "0632677360",
+   "bbox": [
+    726,
+    397,
+    240,
+    31
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "28-08-2013",
+   "bbox": [
+    1288,
+    389,
+    233,
+    44
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "0632677360",
+   "bbox": [
+    168,
+    593,
+    212,
+    29
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "74/810250",
+   "bbox": [
+    726,
+    595,
+    195,
+    37
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "30-09-2029",
+   "bbox": [
+    1527,
+    594,
+    197,
+    29
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Bd Abdelmoumen, Tanger",
+   "bbox": [
+    165,
+    754,
+    493,
+    62
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "03-10-2024 à 08:08",
+   "bbox": [
+    726,
+    763,
+    464,
+    49
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "Mon véhicule a été endommagé par la chute d'un panneau pendant",
+   "bbox": [
+    178,
+    1323,
+    1670,
+    83
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "une forte tempête.",
+   "bbox": [
+    171,
+    1369,
+    430,
+    71
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "Mon véhicule a été endommagé par la chute d'un panneau pendant une forte tempête.",
+   "bbox": [
+    171,
+    1323,
+    1677,
+    117
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    160,
+    894,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    160,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    160,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    160,
+    1004,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    720,
+    894,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    720,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    720,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": true,
+   "bbox": [
+    715,
+    1004,
+    32,
+    29
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    214,
+    1205,
+    37,
+    37
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    460,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": true,
+   "bbox": [
+    717,
+    1155,
+    30,
+    31
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": false,
+   "bbox": [
+    720,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    512,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    626,
+    1518,
+    26,
+    30
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1290,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1401,
+    1518,
+    27,
+    28
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    616,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    730,
+    1575,
+    36,
+    30
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1558,
+    1578,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1672,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    498,
+    1734,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    591,
+    1724,
+    35,
+    37
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    520,
+    1794,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    619,
+    1794,
+    27,
+    26
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    658,
+    1854,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    753,
+    1848,
+    31,
+    30
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    840,
+    1916,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    940,
+    1916,
+    28,
+    27
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1362,
+    1708,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1470,
+    1707,
+    36,
+    33
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1396,
+    1856,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1508,
+    1856,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": true,
+   "bbox": [
+    1444,
+    834,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1444,
+    966,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": true,
+   "bbox": [
+    1424,
+    882,
+    60,
+    84
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1600,
+    882,
+    64,
+    84
+   ]
+  }
+ ]
+}

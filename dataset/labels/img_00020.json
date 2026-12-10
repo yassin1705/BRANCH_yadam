@@ -1,0 +1,672 @@
+{
+ "id": "img_00020",
+ "claim_id": "CLM-0020",
+ "relations": {
+  "claim_id": "CLM-0020",
+  "policy_id": "POL-0020",
+  "insured_id": "INS-0016",
+  "vehicle_id": "VEH-0020",
+  "driver_id": "DRV-0016"
+ },
+ "image": "images/img_00020.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "Ouazzani Soufiane",
+  "num_police": "RM2023903013",
+  "immatriculation": "98472-W-61",
+  "marque": "Mercedes Classe C",
+  "tel_assure": "0610310518",
+  "date_heure_accident": "28/10/2023 - 11:28",
+  "date_mise_circulation": "23/03/2022",
+  "tel_conducteur": "06.10.31.05.18",
+  "num_permis": "78/736745",
+  "validite_permis": "09/12/2028",
+  "permis_expire": false,
+  "lieu_accident": "Route de Rabat, Nador",
+  "nature_sinistre": "vol",
+  "points_de_choc": [],
+  "circonstances": "Vol de la voiture sur le parking du centre commercial entre 14h et 17h. Plainte déposée à la police.",
+  "premiere_declaration": "oui",
+  "type_declaration": "directe",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "non",
+  "constat_amiable": "non",
+  "constat_police": "oui",
+  "pv_police": "oui",
+  "recepisse": "oui",
+  "appel_assistance": "oui",
+  "appel_remorquage": "oui",
+  "assistance_precision": "Atlanta Assistance",
+  "remorquage_precision": "Dépanneur privé"
+ },
+ "writer": {
+  "font": "PatrickHand-Regular.ttf",
+  "color": [
+   18,
+   38,
+   140
+  ],
+  "size_mult": 1.04,
+  "mark": "scribble",
+  "zone_mark": "hatch"
+ },
+ "augmentation": {
+  "mode": "photo",
+  "angle": -0.48,
+  "jpeg_quality": 74
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "Ouazzani Soufiane",
+   "bbox": [
+    209,
+    304,
+    294,
+    47
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "RM2023903013",
+   "bbox": [
+    723,
+    292,
+    252,
+    42
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "98472-W-61",
+   "bbox": [
+    1250,
+    276,
+    202,
+    42
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Mercedes Classe C",
+   "bbox": [
+    206,
+    423,
+    315,
+    52
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "0610310518",
+   "bbox": [
+    724,
+    417,
+    194,
+    42
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "23/03/2022",
+   "bbox": [
+    1246,
+    392,
+    215,
+    48
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "06.10.31.05.18",
+   "bbox": [
+    205,
+    619,
+    206,
+    38
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "78/736745",
+   "bbox": [
+    725,
+    599,
+    163,
+    39
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "09/12/2028",
+   "bbox": [
+    1472,
+    575,
+    168,
+    37
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Route de Rabat, Nador",
+   "bbox": [
+    202,
+    776,
+    345,
+    47
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "28/10/2023 - 11:28",
+   "bbox": [
+    719,
+    754,
+    343,
+    50
+   ]
+  },
+  {
+   "field": "assistance_precision",
+   "kind": "text",
+   "text": "Atlanta Assistance",
+   "bbox": [
+    988,
+    1733,
+    322,
+    48
+   ]
+  },
+  {
+   "field": "remorquage_precision",
+   "kind": "text",
+   "text": "Dépanneur privé",
+   "bbox": [
+    990,
+    1879,
+    282,
+    63
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "Vol de la voiture sur le parking du centre commercial entre 14h et 17h. Plainte déposée à",
+   "bbox": [
+    208,
+    1291,
+    1546,
+    105
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "la police.",
+   "bbox": [
+    200,
+    1371,
+    147,
+    56
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "Vol de la voiture sur le parking du centre commercial entre 14h et 17h. Plainte déposée à la police.",
+   "bbox": [
+    200,
+    1291,
+    1554,
+    135
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    195,
+    907,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    195,
+    944,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    194,
+    978,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    194,
+    1012,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    717,
+    892,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": true,
+   "bbox": [
+    714,
+    928,
+    31,
+    29
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    717,
+    963,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    716,
+    997,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    248,
+    1205,
+    28,
+    32
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    472,
+    1200,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": false,
+   "bbox": [
+    716,
+    1143,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": true,
+   "bbox": [
+    708,
+    1193,
+    31,
+    32
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    518,
+    1498,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    626,
+    1496,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1254,
+    1480,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1360,
+    1477,
+    23,
+    25
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    616,
+    1554,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    721,
+    1551,
+    27,
+    28
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1509,
+    1532,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1618,
+    1530,
+    27,
+    26
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    504,
+    1709,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    599,
+    1704,
+    28,
+    30
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    519,
+    1760,
+    33,
+    32
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    620,
+    1765,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    651,
+    1820,
+    33,
+    36
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    751,
+    1821,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    826,
+    1880,
+    26,
+    26
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    923,
+    1878,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1323,
+    1664,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1432,
+    1662,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1353,
+    1801,
+    32,
+    32
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1463,
+    1807,
+    23,
+    24
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": false,
+   "bbox": [
+    1397,
+    810,
+    189,
+    52
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1397,
+    937,
+    190,
+    52
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": false,
+   "bbox": [
+    1378,
+    860,
+    57,
+    82
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1544,
+    855,
+    61,
+    83
+   ]
+  }
+ ]
+}

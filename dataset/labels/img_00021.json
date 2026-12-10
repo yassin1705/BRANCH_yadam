@@ -1,0 +1,653 @@
+{
+ "id": "img_00021",
+ "claim_id": "CLM-0021",
+ "relations": {
+  "claim_id": "CLM-0021",
+  "policy_id": "POL-0021",
+  "insured_id": "INS-0017",
+  "vehicle_id": "VEH-0021",
+  "driver_id": "DRV-0017"
+ },
+ "image": "images/img_00021.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "HAJJI Soukaina",
+  "num_police": "RM2023501641",
+  "immatriculation": "36614-D-41",
+  "marque": "Renault Clio",
+  "tel_assure": "06 99 73 76 31",
+  "date_heure_accident": "19/03/2025 22h10",
+  "date_mise_circulation": "01/05/2017",
+  "tel_conducteur": "0699737631",
+  "num_permis": "96/853252",
+  "validite_permis": "15/03/2024",
+  "permis_expire": true,
+  "lieu_accident": "Route N1, Nador",
+  "nature_sinistre": "vandalisme",
+  "points_de_choc": [
+   "GAUCHE",
+   "ARRIERE"
+  ],
+  "circonstances": "Des individus ont endommagé la portière et les vitres de mon véhicule pendant la nuit, dégâts sur le côté gauche et à l'arrière.",
+  "premiere_declaration": "oui",
+  "type_declaration": "directe",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "non",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "oui",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "Kalam-Regular.ttf",
+  "color": [
+   35,
+   35,
+   45
+  ],
+  "size_mult": 1.0,
+  "mark": "tick",
+  "zone_mark": "cross"
+ },
+ "augmentation": {
+  "mode": "scan",
+  "angle": 0.04,
+  "jpeg_quality": 86
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "HAJJI Soukaina",
+   "bbox": [
+    187,
+    286,
+    262,
+    36
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "RM2023501641",
+   "bbox": [
+    735,
+    285,
+    249,
+    37
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "36614-D-41",
+   "bbox": [
+    1288,
+    287,
+    193,
+    36
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Renault Clio",
+   "bbox": [
+    186,
+    410,
+    209,
+    35
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "06 99 73 76 31",
+   "bbox": [
+    736,
+    411,
+    265,
+    36
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "01/05/2017",
+   "bbox": [
+    1287,
+    410,
+    174,
+    36
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "0699737631",
+   "bbox": [
+    186,
+    606,
+    169,
+    27
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "96/853252",
+   "bbox": [
+    735,
+    603,
+    164,
+    32
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "15/03/2024",
+   "bbox": [
+    1525,
+    605,
+    155,
+    34
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Route N1, Nador",
+   "bbox": [
+    188,
+    777,
+    261,
+    38
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "19/03/2025 22h10",
+   "bbox": [
+    736,
+    774,
+    308,
+    40
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "Des individus ont endommagé la portière et les vitres de mon véhicule pendant la nuit, dégâts",
+   "bbox": [
+    187,
+    1323,
+    1584,
+    62
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "sur le côté gauche et à l'arrière.",
+   "bbox": [
+    194,
+    1377,
+    554,
+    47
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "Des individus ont endommagé la portière et les vitres de mon véhicule pendant la nuit, dégâts sur le côté gauche et à l'arrière.",
+   "bbox": [
+    187,
+    1323,
+    1584,
+    100
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    183,
+    899,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    183,
+    937,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": true,
+   "bbox": [
+    177,
+    960,
+    34,
+    37
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    183,
+    1007,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    733,
+    899,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    733,
+    936,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    733,
+    972,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    733,
+    1007,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    243,
+    1201,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    478,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": false,
+   "bbox": [
+    733,
+    1156,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": true,
+   "bbox": [
+    731,
+    1200,
+    33,
+    36
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    529,
+    1512,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    638,
+    1508,
+    27,
+    28
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1294,
+    1512,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1404,
+    1504,
+    32,
+    33
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    631,
+    1571,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    741,
+    1564,
+    29,
+    31
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1554,
+    1563,
+    31,
+    34
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1669,
+    1571,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    515,
+    1725,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    615,
+    1716,
+    32,
+    34
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    537,
+    1783,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    637,
+    1775,
+    28,
+    32
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    673,
+    1842,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    773,
+    1839,
+    31,
+    33
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    851,
+    1896,
+    34,
+    36
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    952,
+    1903,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1364,
+    1698,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1472,
+    1687,
+    30,
+    35
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1398,
+    1844,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1507,
+    1835,
+    29,
+    32
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": true,
+   "bbox": [
+    1444,
+    839,
+    197,
+    47
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1445,
+    969,
+    197,
+    47
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": true,
+   "bbox": [
+    1425,
+    887,
+    59,
+    83
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1598,
+    887,
+    63,
+    83
+   ]
+  }
+ ]
+}

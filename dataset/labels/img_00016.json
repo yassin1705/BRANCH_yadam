@@ -1,0 +1,641 @@
+{
+ "id": "img_00016",
+ "claim_id": "CLM-0016",
+ "relations": {
+  "claim_id": "CLM-0016",
+  "policy_id": "POL-0016",
+  "insured_id": "INS-0012",
+  "vehicle_id": "VEH-0016",
+  "driver_id": "DRV-0012"
+ },
+ "image": "images/img_00016.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "RAHMOUNI Omar",
+  "num_police": "AUT-2025-932291",
+  "immatriculation": "58905-E-87",
+  "marque": "Dacia Duster",
+  "tel_assure": "06 25 28 80 95",
+  "date_heure_accident": "03/05/2024 à 18:21",
+  "date_mise_circulation": "27/08/2018",
+  "tel_conducteur": "06 25 28 80 95",
+  "num_permis": "17/596564",
+  "validite_permis": "03/05/2029",
+  "permis_expire": false,
+  "lieu_accident": "Carrefour Bab Doukkala, Tétouan",
+  "nature_sinistre": "vandalisme",
+  "points_de_choc": [
+   "ARRIERE"
+  ],
+  "circonstances": "J'ai retrouvé mon véhicule avec la carrosserie abîmée à l'arrière par des inconnus durant la nuit.",
+  "premiere_declaration": "oui",
+  "type_declaration": "directe",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "non",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "oui",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "HomemadeApple-Regular.ttf",
+  "color": [
+   0,
+   70,
+   170
+  ],
+  "size_mult": 1.09,
+  "mark": "tick",
+  "zone_mark": "hatch"
+ },
+ "augmentation": {
+  "mode": "scan",
+  "angle": 0.97,
+  "jpeg_quality": 87
+ },
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "RAHMOUNI Omar",
+   "bbox": [
+    149,
+    282,
+    307,
+    42
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "AUT-2025-932291",
+   "bbox": [
+    703,
+    274,
+    264,
+    35
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "58905-E-87",
+   "bbox": [
+    1259,
+    265,
+    154,
+    33
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Dacia Duster",
+   "bbox": [
+    149,
+    403,
+    227,
+    41
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "06 25 28 80 95",
+   "bbox": [
+    707,
+    407,
+    209,
+    29
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "27/08/2018",
+   "bbox": [
+    1261,
+    393,
+    150,
+    34
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "06 25 28 80 95",
+   "bbox": [
+    157,
+    606,
+    189,
+    24
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "17/596564",
+   "bbox": [
+    712,
+    597,
+    121,
+    32
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "03/05/2029",
+   "bbox": [
+    1504,
+    581,
+    130,
+    30
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Carrefour Bab Doukkala, Tétouan",
+   "bbox": [
+    160,
+    768,
+    501,
+    62
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "03/05/2024 à 18:21",
+   "bbox": [
+    713,
+    766,
+    269,
+    37
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "J'ai retrouvé mon véhicule avec la carrosserie abîmée à l'arrière par des inconnus durant la nuit.",
+   "bbox": [
+    170,
+    1314,
+    1644,
+    76
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "J'ai retrouvé mon véhicule avec la carrosserie abîmée à l'arrière par des inconnus durant la nuit.",
+   "bbox": [
+    170,
+    1314,
+    1644,
+    76
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": false,
+   "bbox": [
+    160,
+    899,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    161,
+    937,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": true,
+   "bbox": [
+    158,
+    969,
+    27,
+    29
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    162,
+    1008,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    715,
+    890,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    715,
+    927,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    716,
+    963,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    717,
+    999,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    227,
+    1207,
+    33,
+    26
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    462,
+    1205,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": false,
+   "bbox": [
+    719,
+    1149,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": true,
+   "bbox": [
+    720,
+    1196,
+    28,
+    30
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    519,
+    1511,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    630,
+    1506,
+    27,
+    29
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1290,
+    1498,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1401,
+    1492,
+    31,
+    28
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    623,
+    1569,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    736,
+    1562,
+    31,
+    33
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1556,
+    1552,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1669,
+    1551,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    509,
+    1725,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    610,
+    1718,
+    27,
+    30
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    532,
+    1785,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    633,
+    1781,
+    26,
+    27
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    669,
+    1842,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    767,
+    1838,
+    31,
+    33
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    851,
+    1891,
+    31,
+    33
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    952,
+    1898,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1364,
+    1685,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1477,
+    1676,
+    26,
+    32
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1401,
+    1831,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1507,
+    1816,
+    35,
+    38
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": false,
+   "bbox": [
+    1431,
+    815,
+    199,
+    51
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": false,
+   "bbox": [
+    1433,
+    946,
+    199,
+    51
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": true,
+   "bbox": [
+    1412,
+    865,
+    61,
+    84
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1586,
+    862,
+    65,
+    84
+   ]
+  }
+ ]
+}

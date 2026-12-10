@@ -1,0 +1,1886 @@
+[
+  {
+    "id": "CLM-185326",
+    "claimId": "CLM-185326",
+    "policyId": "RM2024750810",
+    "vehicleId": "28535-J-32",
+    "submissionDate": "2026-12-10T18:53:26.611787+00:00",
+    "source": "live-glm-ocr",
+    "processingStatus": "Completed",
+    "documents": [
+      {
+        "id": "doc-CLM-185326",
+        "name": "img_00009.png",
+        "mimeType": "image/png",
+        "size": 2628024,
+        "status": "processed",
+        "ocrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l’assuré:\nBERRADA Mustapha\nN° de la police :\nRM2024750810\nImmatriculation du véhicule :\n28535-J-32\nMarque du véhicule :\nDacia Sandero\nN° Téléphone de l’assuré :\n06 34 13 16 47\nDate de mise en circulation :\n03/07/2009\n\nConducteur\nN° de Téléphone du conducteur :\n06.34.13.16.47\nN° de permis du conducteur :\n11/593152\nDate de validité du permis\ndu conducteur : 15/03/2024\n\nCirconstance de l’accident :\nLieu de l’accident :\nBd Al Qods, Mohammedia\nDate et heure de l’accident :\n21/01/2024 à 15:33\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\nDéclaration entre les mains de l’intermédiaire\nDéclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\nun véhicule a grillé le feu rouge au carrefour et a heurté mon véhicule sur le côté\ngauche et à l'avant et sur le côté droit. Le tiers a reconnu sa faute et nous avons\nrempli un constat.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d’ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L’OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l’assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nAxA Assistance\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nSaham Assistance\n\nENGAGEMENTS DE L’ASSURÉ\nJe déclare sur l’honneur, que l’ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à\nla réalité. Et je m’engage à assumer l’ensemble des conséquences qui peuvent découler de fausses déclarations, et ce\ndevant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l’absence de PV. La Compagnie se réserve le droit\nde demander à l’assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées."
+      }
+    ],
+    "rawOcrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l’assuré:\nBERRADA Mustapha\nN° de la police :\nRM2024750810\nImmatriculation du véhicule :\n28535-J-32\nMarque du véhicule :\nDacia Sandero\nN° Téléphone de l’assuré :\n06 34 13 16 47\nDate de mise en circulation :\n03/07/2009\n\nConducteur\nN° de Téléphone du conducteur :\n06.34.13.16.47\nN° de permis du conducteur :\n11/593152\nDate de validité du permis\ndu conducteur : 15/03/2024\n\nCirconstance de l’accident :\nLieu de l’accident :\nBd Al Qods, Mohammedia\nDate et heure de l’accident :\n21/01/2024 à 15:33\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\nDéclaration entre les mains de l’intermédiaire\nDéclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\nun véhicule a grillé le feu rouge au carrefour et a heurté mon véhicule sur le côté\ngauche et à l'avant et sur le côté droit. Le tiers a reconnu sa faute et nous avons\nrempli un constat.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d’ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L’OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l’assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nAxA Assistance\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nSaham Assistance\n\nENGAGEMENTS DE L’ASSURÉ\nJe déclare sur l’honneur, que l’ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à\nla réalité. Et je m’engage à assumer l’ensemble des conséquences qui peuvent découler de fausses déclarations, et ce\ndevant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l’absence de PV. La Compagnie se réserve le droit\nde demander à l’assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées.",
+    "fields": {
+      "nom_prenom": "BERRADA Mustapha",
+      "num_police": "RM2024750810",
+      "immatriculation": "28535-J-32",
+      "marque": "Dacia Sandero",
+      "tel_assure": "06 34 13 16 47",
+      "date_heure_accident": "21/01/2024 à 15:33",
+      "date_mise_circulation": "03/07/2009",
+      "tel_conducteur": "",
+      "num_permis": "06.34.13.16.47",
+      "validite_permis": "15/03/2024",
+      "permis_expire": false,
+      "lieu_accident": "Bd Al Qods, Mohammedia",
+      "nature_sinistre": "cas_fortuit",
+      "points_de_choc": [
+        "GAUCHE",
+        "ARRIERE",
+        "AVANT",
+        "DROITE"
+      ],
+      "circonstances": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+      "premiere_declaration": "oui",
+      "type_declaration": "directe",
+      "conducteur_blesse": "oui",
+      "autres_blesses": "oui",
+      "ivresse": "oui",
+      "vehicule_roulant": "oui",
+      "constat_amiable": "oui",
+      "constat_police": "oui",
+      "pv_police": "oui",
+      "recepisse": "oui",
+      "appel_assistance": "oui",
+      "appel_remorquage": "oui",
+      "assistance_precision": "oui",
+      "remorquage_precision": "oui"
+    },
+    "extractedFields": [
+      {
+        "key": "nom_prenom",
+        "label": "Policyholder Full Name",
+        "category": "Policyholder",
+        "value": "BERRADA Mustapha",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "BERRADA Mustapha",
+        "note": null
+      },
+      {
+        "key": "num_police",
+        "label": "Policy Number",
+        "category": "Policyholder",
+        "value": "RM2024750810",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "RM2024750810",
+        "note": null
+      },
+      {
+        "key": "tel_assure",
+        "label": "Policyholder Phone",
+        "category": "Policyholder",
+        "value": "06 34 13 16 47",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "06 34 13 16 47",
+        "note": null
+      },
+      {
+        "key": "tel_conducteur",
+        "label": "Driver Phone",
+        "category": "Policyholder",
+        "value": "",
+        "status": "missing",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "num_permis",
+        "label": "Driver License Number",
+        "category": "Policyholder",
+        "value": "06.34.13.16.47",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "06.34.13.16.47",
+        "note": null
+      },
+      {
+        "key": "validite_permis",
+        "label": "License Expiration Date",
+        "category": "Policyholder",
+        "value": "15/03/2024",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "du conducteur : 15/03/2024",
+        "note": null
+      },
+      {
+        "key": "permis_expire",
+        "label": "License Expired",
+        "category": "Policyholder",
+        "value": "No",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "Nom & Prénom de l’assuré:",
+        "note": null
+      },
+      {
+        "key": "immatriculation",
+        "label": "Registration Number",
+        "category": "Vehicle",
+        "value": "28535-J-32",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "28535-J-32",
+        "note": null
+      },
+      {
+        "key": "marque",
+        "label": "Vehicle Make & Model",
+        "category": "Vehicle",
+        "value": "Dacia Sandero",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "Dacia Sandero",
+        "note": null
+      },
+      {
+        "key": "date_mise_circulation",
+        "label": "First Registration Date",
+        "category": "Vehicle",
+        "value": "03/07/2009",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "03/07/2009",
+        "note": null
+      },
+      {
+        "key": "vehicule_roulant",
+        "label": "Vehicle Drivable",
+        "category": "Vehicle",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "date_heure_accident",
+        "label": "Accident Date & Time",
+        "category": "Accident",
+        "value": "21/01/2024 à 15:33",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "21/01/2024 à 15:33",
+        "note": null
+      },
+      {
+        "key": "lieu_accident",
+        "label": "Accident Location",
+        "category": "Accident",
+        "value": "Bd Al Qods, Mohammedia",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "Bd Al Qods, Mohammedia",
+        "note": null
+      },
+      {
+        "key": "nature_sinistre",
+        "label": "Peril / Nature of Claim",
+        "category": "Accident",
+        "value": "cas_fortuit",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "points_de_choc",
+        "label": "Impact Zones",
+        "category": "Accident",
+        "value": "GAUCHE, ARRIERE, AVANT, DROITE",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "circonstances",
+        "label": "Circumstances & Damage Description",
+        "category": "Accident",
+        "value": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "status": "uncertain",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "CIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "note": "OCR captured section header; verify handwritten narrative."
+      },
+      {
+        "key": "premiere_declaration",
+        "label": "First Declaration",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "type_declaration",
+        "label": "Declaration Channel",
+        "category": "Claim",
+        "value": "directe",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "Déclaration directe à la compagnie",
+        "note": null
+      },
+      {
+        "key": "conducteur_blesse",
+        "label": "Driver Injured",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "autres_blesses",
+        "label": "Other Injuries",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "ivresse",
+        "label": "Alcohol / Impairment",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "constat_amiable",
+        "label": "Amicable Report (Constat Amiable)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "constat_police",
+        "label": "Police Report",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "pv_police",
+        "label": "Police / Gendarmerie PV",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "recepisse",
+        "label": "Police Receipt (Récépissé)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "appel_assistance",
+        "label": "Assistance Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "assistance_precision",
+        "label": "Assistance Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "appel_remorquage",
+        "label": "Towing Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      },
+      {
+        "key": "remorquage_precision",
+        "label": "Towing Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00009.png",
+        "evidenceSnippet": "☐ Oui",
+        "note": null
+      }
+    ],
+    "evidenceSnippets": [
+      {
+        "id": "ev-1",
+        "label": "Policyholder",
+        "text": "BERRADA Mustapha",
+        "documentName": "img_00009.png",
+        "page": 1
+      },
+      {
+        "id": "ev-2",
+        "label": "Policy Number",
+        "text": "RM2024750810",
+        "documentName": "img_00009.png",
+        "page": 1
+      },
+      {
+        "id": "ev-3",
+        "label": "Vehicle",
+        "text": "Dacia Sandero 28535-J-32",
+        "documentName": "img_00009.png",
+        "page": 1
+      },
+      {
+        "id": "ev-4",
+        "label": "Accident Location",
+        "text": "Bd Al Qods, Mohammedia",
+        "documentName": "img_00009.png",
+        "page": 1
+      },
+      {
+        "id": "ev-5",
+        "label": "Circumstances",
+        "text": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "documentName": "img_00009.png",
+        "page": 1
+      }
+    ],
+    "policyClauses": [
+      {
+        "id": "clause-registry",
+        "code": "CG-AUTO-00",
+        "title": "Policyholder & Vehicle Registry Verification",
+        "summary": "Cross-checks extracted policy number and license plate against base_assurance.csv.",
+        "applicability": "Requires Verification",
+        "explanation": "Policy number and plate were not found in base_assurance.csv; manual registry check required.",
+        "sourceReference": "base_assurance.csv"
+      },
+      {
+        "id": "clause-license",
+        "code": "CG-AUTO-01",
+        "title": "Valid Driver License Requirement",
+        "summary": "Coverage requires a valid, non-expired driving license at the time of the incident.",
+        "applicability": "Not Applicable",
+        "explanation": "Driver license (06.34.13.16.47) valid until 15/03/2024.",
+        "sourceReference": "General Auto Policy Conditions — Art. 4.1"
+      },
+      {
+        "id": "clause-sobriety",
+        "code": "CG-AUTO-03",
+        "title": "Impairment & Intoxication Exclusion",
+        "summary": "Claims involving driving under the influence are excluded from coverage.",
+        "applicability": "Applicable",
+        "explanation": "Declaration indicates driver impairment (\"ivresse: oui\").",
+        "sourceReference": "General Auto Policy Conditions — Art. 5.2"
+      },
+      {
+        "id": "clause-peril",
+        "code": "CG-AUTO-02",
+        "title": "Covered Peril: cas_fortuit",
+        "summary": "Evaluates whether the declared incident type falls within covered material damage guarantees.",
+        "applicability": "Applicable",
+        "explanation": "Declared peril \"cas_fortuit\" is eligible subject to policy terms.",
+        "sourceReference": "General Auto Policy Conditions — Art. 2.1"
+      },
+      {
+        "id": "clause-pv",
+        "code": "CG-AUTO-04",
+        "title": "Official Report / Police PV Requirement",
+        "summary": "Theft, fire, vandalism, or injury claims require an official Police/Gendarmerie PV or receipt.",
+        "applicability": "Applicable",
+        "explanation": "Official police PV or receipt is declared.",
+        "sourceReference": "Claims Documentation Protocol — Art. 8.3"
+      }
+    ],
+    "fraudAnalysis": {
+      "score": 28,
+      "level": "Low",
+      "indicators": [
+        {
+          "id": "ind-unmatched-policy",
+          "title": "Policy Not Found in Registry",
+          "severity": "Medium",
+          "description": "Extracted policy number and plate did not match base_assurance.csv.",
+          "evidence": "Policy=RM2024750810, Plate=28535-J-32",
+          "confidence": 0.9
+        }
+      ],
+      "summary": "1 risk indicator(s) flagged for verification. Indicators are signals, not proof of fraud."
+    },
+    "decision": {
+      "status": "NOT COVERED",
+      "summary": "Claim recommended for denial under CG-AUTO-03: driver impairment reported.",
+      "applicableClauses": [
+        "CG-AUTO-03 — Impairment & Intoxication Exclusion",
+        "CG-AUTO-02 — Covered Peril: cas_fortuit",
+        "CG-AUTO-04 — Official Report / Police PV Requirement"
+      ],
+      "supportingEvidence": [
+        "Policyholder: BERRADA Mustapha (Policy RM2024750810)",
+        "Vehicle: Dacia Sandero (28535-J-32)",
+        "Circumstances: \"CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\""
+      ],
+      "missingDocuments": [],
+      "contradictionsDetected": [],
+      "fraudIndicators": [
+        "Policy Not Found in Registry (Medium)"
+      ],
+      "humanReviewReasons": [
+        "Policy number / plate not matched in base_assurance.csv.",
+        "Bodily injury reported; mandatory adjuster review required."
+      ],
+      "disclaimer": "AI-generated assessment. Final claim validation remains subject to authorized human review."
+    }
+  },
+  {
+    "id": "CLM-183905",
+    "claimId": "CLM-183905",
+    "policyId": "RM2022710805",
+    "vehicleId": "2267-A-10",
+    "submissionDate": "2026-12-10T18:39:05.976856+00:00",
+    "source": "live-glm-ocr",
+    "processingStatus": "Completed",
+    "documents": [
+      {
+        "id": "doc-CLM-183905",
+        "name": "img_00008.png",
+        "mimeType": "image/png",
+        "size": 2504381,
+        "status": "processed",
+        "ocrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l'assuré:\nZOUAOUI Bilal\nN° de la police :\nRM2022710805\nImmatriculation du véhicule :\n2267-A-10\nMarque du véhicule :\nDacia Sandero\nN° Téléphone de l'assuré :\n06 78 16 18 49\nDate de mise en circulation :\n15/10/21\n\nConducteur\nN° de Téléphone du conducteur :\n07 76 94 53 14\nN° de permis du conducteur :\n58/355709\nDate de validité du permis\ndu conducteur : 13/11/30\n\nCirconstance de l'accident :\nLieu de l'accident :\nAv. Mohammed VI, Mohammedia\nDate et heure de l'accident :\n19/09/25 à 22:03\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\n☐ Déclaration entre les mains de l'intermédiaire\n☐ Déclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\nÀ mon retour au parking, le véhicule n'était plus là. J'ai immédiatement\nalerté la police.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d'ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L'OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l'assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nRMA Assistance\n\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nDépanneur privé\n\nENGAGEMENTS DE L'ASSURÉ\nJe déclare sur l'honneur, que l'ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à\nla réalité. Et je m'engage à assumer l'ensemble des conséquences qui peuvent découler de fausses déclarations, et ce\ndevant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l'absence de PV. La Compagnie se réserve le droit\nde demander à l'assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées."
+      }
+    ],
+    "rawOcrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l'assuré:\nZOUAOUI Bilal\nN° de la police :\nRM2022710805\nImmatriculation du véhicule :\n2267-A-10\nMarque du véhicule :\nDacia Sandero\nN° Téléphone de l'assuré :\n06 78 16 18 49\nDate de mise en circulation :\n15/10/21\n\nConducteur\nN° de Téléphone du conducteur :\n07 76 94 53 14\nN° de permis du conducteur :\n58/355709\nDate de validité du permis\ndu conducteur : 13/11/30\n\nCirconstance de l'accident :\nLieu de l'accident :\nAv. Mohammed VI, Mohammedia\nDate et heure de l'accident :\n19/09/25 à 22:03\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\n☐ Déclaration entre les mains de l'intermédiaire\n☐ Déclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\nÀ mon retour au parking, le véhicule n'était plus là. J'ai immédiatement\nalerté la police.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d'ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L'OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l'assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nRMA Assistance\n\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nDépanneur privé\n\nENGAGEMENTS DE L'ASSURÉ\nJe déclare sur l'honneur, que l'ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à\nla réalité. Et je m'engage à assumer l'ensemble des conséquences qui peuvent découler de fausses déclarations, et ce\ndevant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l'absence de PV. La Compagnie se réserve le droit\nde demander à l'assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées.",
+    "fields": {
+      "nom_prenom": "ZOUAOUI Bilal",
+      "num_police": "RM2022710805",
+      "immatriculation": "2267-A-10",
+      "marque": "Dacia Sandero",
+      "tel_assure": "06 78 16 18 49",
+      "date_heure_accident": "19/09/25 à 22:03",
+      "date_mise_circulation": "15/10/21",
+      "tel_conducteur": "07 76 94 53 14",
+      "num_permis": "58/355709",
+      "validite_permis": "13/11/30",
+      "permis_expire": false,
+      "lieu_accident": "Av. Mohammed VI, Mohammedia",
+      "nature_sinistre": "cas_fortuit",
+      "points_de_choc": [
+        "GAUCHE",
+        "ARRIERE",
+        "AVANT",
+        "DROITE"
+      ],
+      "circonstances": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+      "premiere_declaration": "oui",
+      "type_declaration": "directe",
+      "conducteur_blesse": "oui",
+      "autres_blesses": "oui",
+      "ivresse": "oui",
+      "vehicule_roulant": "oui",
+      "constat_amiable": "oui",
+      "constat_police": "oui",
+      "pv_police": "oui",
+      "recepisse": "oui",
+      "appel_assistance": "oui",
+      "appel_remorquage": "oui",
+      "assistance_precision": "oui",
+      "remorquage_precision": "oui"
+    },
+    "extractedFields": [
+      {
+        "key": "nom_prenom",
+        "label": "Policyholder Full Name",
+        "category": "Policyholder",
+        "value": "ZOUAOUI Bilal",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "num_police",
+        "label": "Policy Number",
+        "category": "Policyholder",
+        "value": "RM2022710805",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "RM2022710805",
+        "note": null
+      },
+      {
+        "key": "tel_assure",
+        "label": "Policyholder Phone",
+        "category": "Policyholder",
+        "value": "06 78 16 18 49",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "06 78 16 18 49",
+        "note": null
+      },
+      {
+        "key": "tel_conducteur",
+        "label": "Driver Phone",
+        "category": "Policyholder",
+        "value": "07 76 94 53 14",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "07 76 94 53 14",
+        "note": null
+      },
+      {
+        "key": "num_permis",
+        "label": "Driver License Number",
+        "category": "Policyholder",
+        "value": "58/355709",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "58/355709",
+        "note": null
+      },
+      {
+        "key": "validite_permis",
+        "label": "License Expiration Date",
+        "category": "Policyholder",
+        "value": "13/11/30",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "du conducteur : 13/11/30",
+        "note": null
+      },
+      {
+        "key": "permis_expire",
+        "label": "License Expired",
+        "category": "Policyholder",
+        "value": "No",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "Nom & Prénom de l'assuré:",
+        "note": null
+      },
+      {
+        "key": "immatriculation",
+        "label": "Registration Number",
+        "category": "Vehicle",
+        "value": "2267-A-10",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "2267-A-10",
+        "note": null
+      },
+      {
+        "key": "marque",
+        "label": "Vehicle Make & Model",
+        "category": "Vehicle",
+        "value": "Dacia Sandero",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "Dacia Sandero",
+        "note": null
+      },
+      {
+        "key": "date_mise_circulation",
+        "label": "First Registration Date",
+        "category": "Vehicle",
+        "value": "15/10/21",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "15/10/21",
+        "note": null
+      },
+      {
+        "key": "vehicule_roulant",
+        "label": "Vehicle Drivable",
+        "category": "Vehicle",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "date_heure_accident",
+        "label": "Accident Date & Time",
+        "category": "Accident",
+        "value": "19/09/25 à 22:03",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "19/09/25 à 22:03",
+        "note": null
+      },
+      {
+        "key": "lieu_accident",
+        "label": "Accident Location",
+        "category": "Accident",
+        "value": "Av. Mohammed VI, Mohammedia",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "Av. Mohammed VI, Mohammedia",
+        "note": null
+      },
+      {
+        "key": "nature_sinistre",
+        "label": "Peril / Nature of Claim",
+        "category": "Accident",
+        "value": "cas_fortuit",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "points_de_choc",
+        "label": "Impact Zones",
+        "category": "Accident",
+        "value": "GAUCHE, ARRIERE, AVANT, DROITE",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "circonstances",
+        "label": "Circumstances & Damage Description",
+        "category": "Accident",
+        "value": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "status": "uncertain",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "CIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "note": "OCR captured section header; verify handwritten narrative."
+      },
+      {
+        "key": "premiere_declaration",
+        "label": "First Declaration",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "type_declaration",
+        "label": "Declaration Channel",
+        "category": "Claim",
+        "value": "directe",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "☐ Déclaration directe à la compagnie",
+        "note": null
+      },
+      {
+        "key": "conducteur_blesse",
+        "label": "Driver Injured",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "autres_blesses",
+        "label": "Other Injuries",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "ivresse",
+        "label": "Alcohol / Impairment",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "constat_amiable",
+        "label": "Amicable Report (Constat Amiable)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "constat_police",
+        "label": "Police Report",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "pv_police",
+        "label": "Police / Gendarmerie PV",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "recepisse",
+        "label": "Police Receipt (Récépissé)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "appel_assistance",
+        "label": "Assistance Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "assistance_precision",
+        "label": "Assistance Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "appel_remorquage",
+        "label": "Towing Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      },
+      {
+        "key": "remorquage_precision",
+        "label": "Towing Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00008.png",
+        "evidenceSnippet": "ZOUAOUI Bilal",
+        "note": null
+      }
+    ],
+    "evidenceSnippets": [
+      {
+        "id": "ev-1",
+        "label": "Policyholder",
+        "text": "ZOUAOUI Bilal",
+        "documentName": "img_00008.png",
+        "page": 1
+      },
+      {
+        "id": "ev-2",
+        "label": "Policy Number",
+        "text": "RM2022710805",
+        "documentName": "img_00008.png",
+        "page": 1
+      },
+      {
+        "id": "ev-3",
+        "label": "Vehicle",
+        "text": "Dacia Sandero 2267-A-10",
+        "documentName": "img_00008.png",
+        "page": 1
+      },
+      {
+        "id": "ev-4",
+        "label": "Accident Location",
+        "text": "Av. Mohammed VI, Mohammedia",
+        "documentName": "img_00008.png",
+        "page": 1
+      },
+      {
+        "id": "ev-5",
+        "label": "Circumstances",
+        "text": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "documentName": "img_00008.png",
+        "page": 1
+      }
+    ],
+    "policyClauses": [
+      {
+        "id": "clause-registry",
+        "code": "CG-AUTO-00",
+        "title": "Policyholder & Vehicle Registry Verification",
+        "summary": "Cross-checks extracted policy number and license plate against base_assurance.csv.",
+        "applicability": "Requires Verification",
+        "explanation": "Policy number and plate were not found in base_assurance.csv; manual registry check required.",
+        "sourceReference": "base_assurance.csv"
+      },
+      {
+        "id": "clause-license",
+        "code": "CG-AUTO-01",
+        "title": "Valid Driver License Requirement",
+        "summary": "Coverage requires a valid, non-expired driving license at the time of the incident.",
+        "applicability": "Not Applicable",
+        "explanation": "Driver license (58/355709) valid until 13/11/30.",
+        "sourceReference": "General Auto Policy Conditions — Art. 4.1"
+      },
+      {
+        "id": "clause-sobriety",
+        "code": "CG-AUTO-03",
+        "title": "Impairment & Intoxication Exclusion",
+        "summary": "Claims involving driving under the influence are excluded from coverage.",
+        "applicability": "Applicable",
+        "explanation": "Declaration indicates driver impairment (\"ivresse: oui\").",
+        "sourceReference": "General Auto Policy Conditions — Art. 5.2"
+      },
+      {
+        "id": "clause-peril",
+        "code": "CG-AUTO-02",
+        "title": "Covered Peril: cas_fortuit",
+        "summary": "Evaluates whether the declared incident type falls within covered material damage guarantees.",
+        "applicability": "Applicable",
+        "explanation": "Declared peril \"cas_fortuit\" is eligible subject to policy terms.",
+        "sourceReference": "General Auto Policy Conditions — Art. 2.1"
+      },
+      {
+        "id": "clause-pv",
+        "code": "CG-AUTO-04",
+        "title": "Official Report / Police PV Requirement",
+        "summary": "Theft, fire, vandalism, or injury claims require an official Police/Gendarmerie PV or receipt.",
+        "applicability": "Applicable",
+        "explanation": "Official police PV or receipt is declared.",
+        "sourceReference": "Claims Documentation Protocol — Art. 8.3"
+      }
+    ],
+    "fraudAnalysis": {
+      "score": 28,
+      "level": "Low",
+      "indicators": [
+        {
+          "id": "ind-unmatched-policy",
+          "title": "Policy Not Found in Registry",
+          "severity": "Medium",
+          "description": "Extracted policy number and plate did not match base_assurance.csv.",
+          "evidence": "Policy=RM2022710805, Plate=2267-A-10",
+          "confidence": 0.9
+        }
+      ],
+      "summary": "1 risk indicator(s) flagged for verification. Indicators are signals, not proof of fraud."
+    },
+    "decision": {
+      "status": "NOT COVERED",
+      "summary": "Claim recommended for denial under CG-AUTO-03: driver impairment reported.",
+      "applicableClauses": [
+        "CG-AUTO-03 — Impairment & Intoxication Exclusion",
+        "CG-AUTO-02 — Covered Peril: cas_fortuit",
+        "CG-AUTO-04 — Official Report / Police PV Requirement"
+      ],
+      "supportingEvidence": [
+        "Policyholder: ZOUAOUI Bilal (Policy RM2022710805)",
+        "Vehicle: Dacia Sandero (2267-A-10)",
+        "Circumstances: \"CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\""
+      ],
+      "missingDocuments": [],
+      "contradictionsDetected": [],
+      "fraudIndicators": [
+        "Policy Not Found in Registry (Medium)"
+      ],
+      "humanReviewReasons": [
+        "Policy number / plate not matched in base_assurance.csv.",
+        "Bodily injury reported; mandatory adjuster review required."
+      ],
+      "disclaimer": "AI-generated assessment. Final claim validation remains subject to authorized human review."
+    }
+  },
+  {
+    "id": "CLM-183230",
+    "claimId": "CLM-183230",
+    "policyId": "AUT-2023-385577",
+    "vehicleId": "35664-A-14",
+    "submissionDate": "2026-12-10T18:32:30.311138+00:00",
+    "source": "live-glm-ocr",
+    "processingStatus": "Completed",
+    "documents": [
+      {
+        "id": "doc-CLM-183230",
+        "name": "img_00006.png",
+        "mimeType": "image/png",
+        "size": 4544215,
+        "status": "processed",
+        "ocrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l'assuré:\nMehdi SLAOUI\nN° de la police :\nAUT-2023-385577\nImmatriculation du véhicule :\n35664-A-14\nMarque du véhicule :\nFord Focus\nN° Téléphone de l'assuré :\n07.42.35.11.61\nDate de mise en circulation :\n10-03-2011\n\nConducteur\nN° de Téléphone du conducteur :\n07 42 35 11 61\nN° de permis du conducteur :\n36/888539\nDate de validité du permis\ndu conducteur : 15-02-2030\n\nCirconstance de l'accident :\nLieu de l'accident :\nAv. Moulay Youssef, Settat\nDate et heure de l'accident :\n13-03-2025 13h18\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\n☐ Déclaration entre les mains de l'intermédiaire\n☐ Déclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\nMon véhicule a été endommagé par la chute d'un panneau pendant une forte tempête.\n\nConducteur blessé : oui ☐ non ☑\nAutres blessés : oui ☐ non ☑\nConduite en état d'ivresse : oui ☐ non ☑\nEst-ce que le véhicule est roulant : oui ☐ non ☑\n\nEST-CE QUE LE SINISTRE A FAIT L'OBJET DE\n• Constat amiable : oui ☐ non ☑\n• Constat de police : oui ☐ non ☑\n• PV de police / gendarmerie : oui ☐ non ☑\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non ☑\n\nASSISTANCE\nAppel à l'assistance : oui ☐ non ☑\nSi oui, RMA Assistance ou Autre ? préciser :\n\nAppel au remorquage : oui ☐ non ☑\nSi oui, RMA Assistance ou Autre ? préciser :\n\nENGAGEMENTS DE L'ASSURÉ\nJe déclare sur l'honneur, que l'ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à la réalité. Et je m'engage à assumer l'ensemble des conséquences qui peuvent découler de fausses déclarations, et ce devant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l'absence de PV. La Compagnie se réserve le droit de demander à l'assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées."
+      }
+    ],
+    "rawOcrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l'assuré:\nMehdi SLAOUI\nN° de la police :\nAUT-2023-385577\nImmatriculation du véhicule :\n35664-A-14\nMarque du véhicule :\nFord Focus\nN° Téléphone de l'assuré :\n07.42.35.11.61\nDate de mise en circulation :\n10-03-2011\n\nConducteur\nN° de Téléphone du conducteur :\n07 42 35 11 61\nN° de permis du conducteur :\n36/888539\nDate de validité du permis\ndu conducteur : 15-02-2030\n\nCirconstance de l'accident :\nLieu de l'accident :\nAv. Moulay Youssef, Settat\nDate et heure de l'accident :\n13-03-2025 13h18\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\n☐ Déclaration entre les mains de l'intermédiaire\n☐ Déclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\nMon véhicule a été endommagé par la chute d'un panneau pendant une forte tempête.\n\nConducteur blessé : oui ☐ non ☑\nAutres blessés : oui ☐ non ☑\nConduite en état d'ivresse : oui ☐ non ☑\nEst-ce que le véhicule est roulant : oui ☐ non ☑\n\nEST-CE QUE LE SINISTRE A FAIT L'OBJET DE\n• Constat amiable : oui ☐ non ☑\n• Constat de police : oui ☐ non ☑\n• PV de police / gendarmerie : oui ☐ non ☑\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non ☑\n\nASSISTANCE\nAppel à l'assistance : oui ☐ non ☑\nSi oui, RMA Assistance ou Autre ? préciser :\n\nAppel au remorquage : oui ☐ non ☑\nSi oui, RMA Assistance ou Autre ? préciser :\n\nENGAGEMENTS DE L'ASSURÉ\nJe déclare sur l'honneur, que l'ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à la réalité. Et je m'engage à assumer l'ensemble des conséquences qui peuvent découler de fausses déclarations, et ce devant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l'absence de PV. La Compagnie se réserve le droit de demander à l'assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées.",
+    "fields": {
+      "nom_prenom": "Mehdi SLAOUI",
+      "num_police": "AUT-2023-385577",
+      "immatriculation": "35664-A-14",
+      "marque": "Ford Focus",
+      "tel_assure": "07.42.35.11.61",
+      "date_heure_accident": "13-03-2025 13h18",
+      "date_mise_circulation": "10-03-2011",
+      "tel_conducteur": "07 42 35 11 61",
+      "num_permis": "36/888539",
+      "validite_permis": "15-02-2030",
+      "permis_expire": false,
+      "lieu_accident": "Av. Moulay Youssef, Settat",
+      "nature_sinistre": "cas_fortuit",
+      "points_de_choc": [
+        "GAUCHE",
+        "ARRIERE",
+        "AVANT",
+        "DROITE"
+      ],
+      "circonstances": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+      "premiere_declaration": "oui",
+      "type_declaration": "directe",
+      "conducteur_blesse": "oui",
+      "autres_blesses": "oui",
+      "ivresse": "oui",
+      "vehicule_roulant": "oui",
+      "constat_amiable": "oui",
+      "constat_police": "oui",
+      "pv_police": "oui",
+      "recepisse": "oui",
+      "appel_assistance": "oui",
+      "appel_remorquage": "oui",
+      "assistance_precision": "oui",
+      "remorquage_precision": "oui"
+    },
+    "extractedFields": [
+      {
+        "key": "nom_prenom",
+        "label": "Policyholder Full Name",
+        "category": "Policyholder",
+        "value": "Mehdi SLAOUI",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "num_police",
+        "label": "Policy Number",
+        "category": "Policyholder",
+        "value": "AUT-2023-385577",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "AUT-2023-385577",
+        "note": null
+      },
+      {
+        "key": "tel_assure",
+        "label": "Policyholder Phone",
+        "category": "Policyholder",
+        "value": "07.42.35.11.61",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "07.42.35.11.61",
+        "note": null
+      },
+      {
+        "key": "tel_conducteur",
+        "label": "Driver Phone",
+        "category": "Policyholder",
+        "value": "07 42 35 11 61",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "07 42 35 11 61",
+        "note": null
+      },
+      {
+        "key": "num_permis",
+        "label": "Driver License Number",
+        "category": "Policyholder",
+        "value": "36/888539",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "36/888539",
+        "note": null
+      },
+      {
+        "key": "validite_permis",
+        "label": "License Expiration Date",
+        "category": "Policyholder",
+        "value": "15-02-2030",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "du conducteur : 15-02-2030",
+        "note": null
+      },
+      {
+        "key": "permis_expire",
+        "label": "License Expired",
+        "category": "Policyholder",
+        "value": "No",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Nom & Prénom de l'assuré:",
+        "note": null
+      },
+      {
+        "key": "immatriculation",
+        "label": "Registration Number",
+        "category": "Vehicle",
+        "value": "35664-A-14",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "35664-A-14",
+        "note": null
+      },
+      {
+        "key": "marque",
+        "label": "Vehicle Make & Model",
+        "category": "Vehicle",
+        "value": "Ford Focus",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Ford Focus",
+        "note": null
+      },
+      {
+        "key": "date_mise_circulation",
+        "label": "First Registration Date",
+        "category": "Vehicle",
+        "value": "10-03-2011",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "10-03-2011",
+        "note": null
+      },
+      {
+        "key": "vehicule_roulant",
+        "label": "Vehicle Drivable",
+        "category": "Vehicle",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "date_heure_accident",
+        "label": "Accident Date & Time",
+        "category": "Accident",
+        "value": "13-03-2025 13h18",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "13-03-2025 13h18",
+        "note": null
+      },
+      {
+        "key": "lieu_accident",
+        "label": "Accident Location",
+        "category": "Accident",
+        "value": "Av. Moulay Youssef, Settat",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Av. Moulay Youssef, Settat",
+        "note": null
+      },
+      {
+        "key": "nature_sinistre",
+        "label": "Peril / Nature of Claim",
+        "category": "Accident",
+        "value": "cas_fortuit",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "points_de_choc",
+        "label": "Impact Zones",
+        "category": "Accident",
+        "value": "GAUCHE, ARRIERE, AVANT, DROITE",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "circonstances",
+        "label": "Circumstances & Damage Description",
+        "category": "Accident",
+        "value": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "status": "uncertain",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "CIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "note": "OCR captured section header; verify handwritten narrative."
+      },
+      {
+        "key": "premiere_declaration",
+        "label": "First Declaration",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "type_declaration",
+        "label": "Declaration Channel",
+        "category": "Claim",
+        "value": "directe",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "☐ Déclaration directe à la compagnie",
+        "note": null
+      },
+      {
+        "key": "conducteur_blesse",
+        "label": "Driver Injured",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "autres_blesses",
+        "label": "Other Injuries",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "ivresse",
+        "label": "Alcohol / Impairment",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "constat_amiable",
+        "label": "Amicable Report (Constat Amiable)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "constat_police",
+        "label": "Police Report",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "pv_police",
+        "label": "Police / Gendarmerie PV",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "recepisse",
+        "label": "Police Receipt (Récépissé)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "appel_assistance",
+        "label": "Assistance Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "assistance_precision",
+        "label": "Assistance Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "appel_remorquage",
+        "label": "Towing Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      },
+      {
+        "key": "remorquage_precision",
+        "label": "Towing Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00006.png",
+        "evidenceSnippet": "Mehdi SLAOUI",
+        "note": null
+      }
+    ],
+    "evidenceSnippets": [
+      {
+        "id": "ev-1",
+        "label": "Policyholder",
+        "text": "Mehdi SLAOUI",
+        "documentName": "img_00006.png",
+        "page": 1
+      },
+      {
+        "id": "ev-2",
+        "label": "Policy Number",
+        "text": "AUT-2023-385577",
+        "documentName": "img_00006.png",
+        "page": 1
+      },
+      {
+        "id": "ev-3",
+        "label": "Vehicle",
+        "text": "Ford Focus 35664-A-14",
+        "documentName": "img_00006.png",
+        "page": 1
+      },
+      {
+        "id": "ev-4",
+        "label": "Accident Location",
+        "text": "Av. Moulay Youssef, Settat",
+        "documentName": "img_00006.png",
+        "page": 1
+      },
+      {
+        "id": "ev-5",
+        "label": "Circumstances",
+        "text": "CAUSES RÉELLES ET EXACTES DE L'ACCIDENT",
+        "documentName": "img_00006.png",
+        "page": 1
+      }
+    ],
+    "policyClauses": [
+      {
+        "id": "clause-registry",
+        "code": "CG-AUTO-00",
+        "title": "Policyholder & Vehicle Registry Verification",
+        "summary": "Cross-checks extracted policy number and license plate against base_assurance.csv.",
+        "applicability": "Requires Verification",
+        "explanation": "Policy number and plate were not found in base_assurance.csv; manual registry check required.",
+        "sourceReference": "base_assurance.csv"
+      },
+      {
+        "id": "clause-license",
+        "code": "CG-AUTO-01",
+        "title": "Valid Driver License Requirement",
+        "summary": "Coverage requires a valid, non-expired driving license at the time of the incident.",
+        "applicability": "Not Applicable",
+        "explanation": "Driver license (36/888539) valid until 15-02-2030.",
+        "sourceReference": "General Auto Policy Conditions — Art. 4.1"
+      },
+      {
+        "id": "clause-sobriety",
+        "code": "CG-AUTO-03",
+        "title": "Impairment & Intoxication Exclusion",
+        "summary": "Claims involving driving under the influence are excluded from coverage.",
+        "applicability": "Applicable",
+        "explanation": "Declaration indicates driver impairment (\"ivresse: oui\").",
+        "sourceReference": "General Auto Policy Conditions — Art. 5.2"
+      },
+      {
+        "id": "clause-peril",
+        "code": "CG-AUTO-02",
+        "title": "Covered Peril: cas_fortuit",
+        "summary": "Evaluates whether the declared incident type falls within covered material damage guarantees.",
+        "applicability": "Applicable",
+        "explanation": "Declared peril \"cas_fortuit\" is eligible subject to policy terms.",
+        "sourceReference": "General Auto Policy Conditions — Art. 2.1"
+      },
+      {
+        "id": "clause-pv",
+        "code": "CG-AUTO-04",
+        "title": "Official Report / Police PV Requirement",
+        "summary": "Theft, fire, vandalism, or injury claims require an official Police/Gendarmerie PV or receipt.",
+        "applicability": "Applicable",
+        "explanation": "Official police PV or receipt is declared.",
+        "sourceReference": "Claims Documentation Protocol — Art. 8.3"
+      }
+    ],
+    "fraudAnalysis": {
+      "score": 28,
+      "level": "Low",
+      "indicators": [
+        {
+          "id": "ind-unmatched-policy",
+          "title": "Policy Not Found in Registry",
+          "severity": "Medium",
+          "description": "Extracted policy number and plate did not match base_assurance.csv.",
+          "evidence": "Policy=AUT-2023-385577, Plate=35664-A-14",
+          "confidence": 0.9
+        }
+      ],
+      "summary": "1 risk indicator(s) flagged for verification. Indicators are signals, not proof of fraud."
+    },
+    "decision": {
+      "status": "NOT COVERED",
+      "summary": "Claim recommended for denial under CG-AUTO-03: driver impairment reported.",
+      "applicableClauses": [
+        "CG-AUTO-03 — Impairment & Intoxication Exclusion",
+        "CG-AUTO-02 — Covered Peril: cas_fortuit",
+        "CG-AUTO-04 — Official Report / Police PV Requirement"
+      ],
+      "supportingEvidence": [
+        "Policyholder: Mehdi SLAOUI (Policy AUT-2023-385577)",
+        "Vehicle: Ford Focus (35664-A-14)",
+        "Circumstances: \"CAUSES RÉELLES ET EXACTES DE L'ACCIDENT\""
+      ],
+      "missingDocuments": [],
+      "contradictionsDetected": [],
+      "fraudIndicators": [
+        "Policy Not Found in Registry (Medium)"
+      ],
+      "humanReviewReasons": [
+        "Policy number / plate not matched in base_assurance.csv.",
+        "Bodily injury reported; mandatory adjuster review required."
+      ],
+      "disclaimer": "AI-generated assessment. Final claim validation remains subject to authorized human review."
+    }
+  },
+  {
+    "id": "CLM-183030",
+    "claimId": "CLM-183030",
+    "policyId": "2022/9770838",
+    "vehicleId": "75668-B-75",
+    "submissionDate": "2026-12-10T18:30:30.682655+00:00",
+    "source": "live-glm-ocr",
+    "processingStatus": "Completed",
+    "documents": [
+      {
+        "id": "doc-CLM-183030",
+        "name": "img_00003.png",
+        "mimeType": "image/png",
+        "size": 2478403,
+        "status": "processed",
+        "ocrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l’assuré:\nMouSSAoui Hind\nN° de la police :\n2022/9770838\nImmatriculation du véhicule :\n75668-B-75\nMarque du véhicule :\nVolkswagen Golf\nN° Téléphone de l’assuré :\n06 83 86 37 94\nDate de mise en circulation :\n02/03/2020\n\nConducteur\nN° de Téléphone du conducteur :\n06 83 86 37 94\nN° de permis du conducteur :\n42/453894\nDate de validité du permis\ndu conducteur : 20/07/2030\n\nCirconstance de l’accident :\nLieu de l’accident :\nAv. Moulay Youssef, Casablanca\nDate et heure de l’accident :\n24/04/2025 à 11:50\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\nDéclaration entre les mains de l’intermédiaire\nDéclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\nPour éviter un piéton, j'ai donné un coup de volant et la voiture s'est renversée dans le fossé.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d’ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L’OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l’assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\n\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nSaham Assistance\n\nENGAGEMENTS DE L’ASSURÉ\nJe déclare sur l’honneur, que l’ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à la réalité. Et je m’engage à assumer l’ensemble des conséquences qui peuvent découler de fausses déclarations, et ce devant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l’absence de PV. La Compagnie se réserve le droit de demander à l’assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées."
+      }
+    ],
+    "rawOcrText": "DÉCLARATION SINISTRE AUTO-MATÉRIEL\n\nInformation assuré\nNom & Prénom de l’assuré:\nMouSSAoui Hind\nN° de la police :\n2022/9770838\nImmatriculation du véhicule :\n75668-B-75\nMarque du véhicule :\nVolkswagen Golf\nN° Téléphone de l’assuré :\n06 83 86 37 94\nDate de mise en circulation :\n02/03/2020\n\nConducteur\nN° de Téléphone du conducteur :\n06 83 86 37 94\nN° de permis du conducteur :\n42/453894\nDate de validité du permis\ndu conducteur : 20/07/2030\n\nCirconstance de l’accident :\nLieu de l’accident :\nAv. Moulay Youssef, Casablanca\nDate et heure de l’accident :\n24/04/2025 à 11:50\nPoint(s) de choc :\nGAUCHE\nARRIERE\nAVANT\nDROITE\n\nNature sinistre :\n☐ Cas fortuit\n☐ Renversement\n☐ Acte de vandalisme\n☐ Collision avec un autre véhicule\n☐ Bris de glace\n☐ Vol\n☐ Incendie\n☐ Autres\n\nIntermédiaire\nPremière déclaration :\n☐ Oui\n☐ Non\nDéclaration entre les mains de l’intermédiaire\nDéclaration directe à la compagnie\n\nCIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\nPour éviter un piéton, j'ai donné un coup de volant et la voiture s'est renversée dans le fossé.\n\nConducteur blessé : oui ☐ non\nAutres blessés : oui ☐ non\nConduite en état d’ivresse : oui ☐ non\nEst-ce que le véhicule est roulant : oui ☐ non\n\nEST-CE QUE LE SINISTRE A FAIT L’OBJET DE\n• Constat amiable : oui ☐ non\n• Constat de police : oui ☐ non\n• PV de police / gendarmerie : oui ☐ non\n• Récépissé de la Police ou de la Gendarmerie : oui ☐ non\n\nASSISTANCE\nAppel à l’assistance : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\n\nAppel au remorquage : oui ☐ non\nSi oui, RMA Assistance ou Autre ? préciser :\nSaham Assistance\n\nENGAGEMENTS DE L’ASSURÉ\nJe déclare sur l’honneur, que l’ensemble des renseignements figurant sur cette déclaration sont exacts et conformes à la réalité. Et je m’engage à assumer l’ensemble des conséquences qui peuvent découler de fausses déclarations, et ce devant la justice et les autorités compétentes.\nSignature précédée par « lu et approuvé » par le conducteur du véhicule / assuré :\n\nNB : La légalisation doit être faite en cas de dommages importants ou estimés > 20.000 Dhs en l’absence de PV. La Compagnie se réserve le droit de demander à l’assuré un dépôt de plainte auprès des autorités compétentes, en cas de dommages importants survenus dans des circonstances indéterminées.",
+    "fields": {
+      "nom_prenom": "MouSSAoui Hind",
+      "num_police": "2022/9770838",
+      "immatriculation": "75668-B-75",
+      "marque": "Volkswagen Golf",
+      "tel_assure": "06 83 86 37 94",
+      "date_heure_accident": "24/04/2025 à 11:50",
+      "date_mise_circulation": "02/03/2020",
+      "tel_conducteur": "06 83 86 37 94",
+      "num_permis": "42/453894",
+      "validite_permis": "20/07/2030",
+      "permis_expire": false,
+      "lieu_accident": "Av. Moulay Youssef, Casablanca",
+      "nature_sinistre": "cas_fortuit",
+      "points_de_choc": [
+        "GAUCHE",
+        "ARRIERE",
+        "AVANT",
+        "DROITE"
+      ],
+      "circonstances": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+      "premiere_declaration": "oui",
+      "type_declaration": "directe",
+      "conducteur_blesse": "oui",
+      "autres_blesses": "oui",
+      "ivresse": "oui",
+      "vehicule_roulant": "oui",
+      "constat_amiable": "oui",
+      "constat_police": "oui",
+      "pv_police": "oui",
+      "recepisse": "oui",
+      "appel_assistance": "oui",
+      "appel_remorquage": "oui",
+      "assistance_precision": "oui",
+      "remorquage_precision": "oui"
+    },
+    "extractedFields": [
+      {
+        "key": "nom_prenom",
+        "label": "Policyholder Full Name",
+        "category": "Policyholder",
+        "value": "MouSSAoui Hind",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "num_police",
+        "label": "Policy Number",
+        "category": "Policyholder",
+        "value": "2022/9770838",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "2022/9770838",
+        "note": null
+      },
+      {
+        "key": "tel_assure",
+        "label": "Policyholder Phone",
+        "category": "Policyholder",
+        "value": "06 83 86 37 94",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "06 83 86 37 94",
+        "note": null
+      },
+      {
+        "key": "tel_conducteur",
+        "label": "Driver Phone",
+        "category": "Policyholder",
+        "value": "06 83 86 37 94",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "06 83 86 37 94",
+        "note": null
+      },
+      {
+        "key": "num_permis",
+        "label": "Driver License Number",
+        "category": "Policyholder",
+        "value": "42/453894",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "42/453894",
+        "note": null
+      },
+      {
+        "key": "validite_permis",
+        "label": "License Expiration Date",
+        "category": "Policyholder",
+        "value": "20/07/2030",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "du conducteur : 20/07/2030",
+        "note": null
+      },
+      {
+        "key": "permis_expire",
+        "label": "License Expired",
+        "category": "Policyholder",
+        "value": "No",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "Nom & Prénom de l’assuré:",
+        "note": null
+      },
+      {
+        "key": "immatriculation",
+        "label": "Registration Number",
+        "category": "Vehicle",
+        "value": "75668-B-75",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "75668-B-75",
+        "note": null
+      },
+      {
+        "key": "marque",
+        "label": "Vehicle Make & Model",
+        "category": "Vehicle",
+        "value": "Volkswagen Golf",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "Volkswagen Golf",
+        "note": null
+      },
+      {
+        "key": "date_mise_circulation",
+        "label": "First Registration Date",
+        "category": "Vehicle",
+        "value": "02/03/2020",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "02/03/2020",
+        "note": null
+      },
+      {
+        "key": "vehicule_roulant",
+        "label": "Vehicle Drivable",
+        "category": "Vehicle",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "date_heure_accident",
+        "label": "Accident Date & Time",
+        "category": "Accident",
+        "value": "24/04/2025 à 11:50",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "24/04/2025 à 11:50",
+        "note": null
+      },
+      {
+        "key": "lieu_accident",
+        "label": "Accident Location",
+        "category": "Accident",
+        "value": "Av. Moulay Youssef, Casablanca",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "Av. Moulay Youssef, Casablanca",
+        "note": null
+      },
+      {
+        "key": "nature_sinistre",
+        "label": "Peril / Nature of Claim",
+        "category": "Accident",
+        "value": "cas_fortuit",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "points_de_choc",
+        "label": "Impact Zones",
+        "category": "Accident",
+        "value": "GAUCHE, ARRIERE, AVANT, DROITE",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": null,
+        "note": null
+      },
+      {
+        "key": "circonstances",
+        "label": "Circumstances & Damage Description",
+        "category": "Accident",
+        "value": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "status": "uncertain",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "CIRCONSTANCES, CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "note": "OCR captured section header; verify handwritten narrative."
+      },
+      {
+        "key": "premiere_declaration",
+        "label": "First Declaration",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "type_declaration",
+        "label": "Declaration Channel",
+        "category": "Claim",
+        "value": "directe",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "Déclaration directe à la compagnie",
+        "note": null
+      },
+      {
+        "key": "conducteur_blesse",
+        "label": "Driver Injured",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "autres_blesses",
+        "label": "Other Injuries",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "ivresse",
+        "label": "Alcohol / Impairment",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "constat_amiable",
+        "label": "Amicable Report (Constat Amiable)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "constat_police",
+        "label": "Police Report",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "pv_police",
+        "label": "Police / Gendarmerie PV",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "recepisse",
+        "label": "Police Receipt (Récépissé)",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "appel_assistance",
+        "label": "Assistance Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "assistance_precision",
+        "label": "Assistance Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "appel_remorquage",
+        "label": "Towing Requested",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      },
+      {
+        "key": "remorquage_precision",
+        "label": "Towing Provider",
+        "category": "Claim",
+        "value": "oui",
+        "status": "extracted",
+        "sourceDocument": "img_00003.png",
+        "evidenceSnippet": "MouSSAoui Hind",
+        "note": null
+      }
+    ],
+    "evidenceSnippets": [
+      {
+        "id": "ev-1",
+        "label": "Policyholder",
+        "text": "MouSSAoui Hind",
+        "documentName": "img_00003.png",
+        "page": 1
+      },
+      {
+        "id": "ev-2",
+        "label": "Policy Number",
+        "text": "2022/9770838",
+        "documentName": "img_00003.png",
+        "page": 1
+      },
+      {
+        "id": "ev-3",
+        "label": "Vehicle",
+        "text": "Volkswagen Golf 75668-B-75",
+        "documentName": "img_00003.png",
+        "page": 1
+      },
+      {
+        "id": "ev-4",
+        "label": "Accident Location",
+        "text": "Av. Moulay Youssef, Casablanca",
+        "documentName": "img_00003.png",
+        "page": 1
+      },
+      {
+        "id": "ev-5",
+        "label": "Circumstances",
+        "text": "CAUSES RÉELLES ET EXACTES DE L’ACCIDENT",
+        "documentName": "img_00003.png",
+        "page": 1
+      }
+    ],
+    "policyClauses": [
+      {
+        "id": "clause-registry",
+        "code": "CG-AUTO-00",
+        "title": "Policyholder & Vehicle Registry Verification",
+        "summary": "Cross-checks extracted policy number and license plate against base_assurance.csv.",
+        "applicability": "Requires Verification",
+        "explanation": "Policy number and plate were not found in base_assurance.csv; manual registry check required.",
+        "sourceReference": "base_assurance.csv"
+      },
+      {
+        "id": "clause-license",
+        "code": "CG-AUTO-01",
+        "title": "Valid Driver License Requirement",
+        "summary": "Coverage requires a valid, non-expired driving license at the time of the incident.",
+        "applicability": "Not Applicable",
+        "explanation": "Driver license (42/453894) valid until 20/07/2030.",
+        "sourceReference": "General Auto Policy Conditions — Art. 4.1"
+      },
+      {
+        "id": "clause-sobriety",
+        "code": "CG-AUTO-03",
+        "title": "Impairment & Intoxication Exclusion",
+        "summary": "Claims involving driving under the influence are excluded from coverage.",
+        "applicability": "Applicable",
+        "explanation": "Declaration indicates driver impairment (\"ivresse: oui\").",
+        "sourceReference": "General Auto Policy Conditions — Art. 5.2"
+      },
+      {
+        "id": "clause-peril",
+        "code": "CG-AUTO-02",
+        "title": "Covered Peril: cas_fortuit",
+        "summary": "Evaluates whether the declared incident type falls within covered material damage guarantees.",
+        "applicability": "Applicable",
+        "explanation": "Declared peril \"cas_fortuit\" is eligible subject to policy terms.",
+        "sourceReference": "General Auto Policy Conditions — Art. 2.1"
+      },
+      {
+        "id": "clause-pv",
+        "code": "CG-AUTO-04",
+        "title": "Official Report / Police PV Requirement",
+        "summary": "Theft, fire, vandalism, or injury claims require an official Police/Gendarmerie PV or receipt.",
+        "applicability": "Applicable",
+        "explanation": "Official police PV or receipt is declared.",
+        "sourceReference": "Claims Documentation Protocol — Art. 8.3"
+      }
+    ],
+    "fraudAnalysis": {
+      "score": 28,
+      "level": "Low",
+      "indicators": [
+        {
+          "id": "ind-unmatched-policy",
+          "title": "Policy Not Found in Registry",
+          "severity": "Medium",
+          "description": "Extracted policy number and plate did not match base_assurance.csv.",
+          "evidence": "Policy=2022/9770838, Plate=75668-B-75",
+          "confidence": 0.9
+        }
+      ],
+      "summary": "1 risk indicator(s) flagged for verification. Indicators are signals, not proof of fraud."
+    },
+    "decision": {
+      "status": "NOT COVERED",
+      "summary": "Claim recommended for denial under CG-AUTO-03: driver impairment reported.",
+      "applicableClauses": [
+        "CG-AUTO-03 — Impairment & Intoxication Exclusion",
+        "CG-AUTO-02 — Covered Peril: cas_fortuit",
+        "CG-AUTO-04 — Official Report / Police PV Requirement"
+      ],
+      "supportingEvidence": [
+        "Policyholder: MouSSAoui Hind (Policy 2022/9770838)",
+        "Vehicle: Volkswagen Golf (75668-B-75)",
+        "Circumstances: \"CAUSES RÉELLES ET EXACTES DE L’ACCIDENT\""
+      ],
+      "missingDocuments": [],
+      "contradictionsDetected": [],
+      "fraudIndicators": [
+        "Policy Not Found in Registry (Medium)"
+      ],
+      "humanReviewReasons": [
+        "Policy number / plate not matched in base_assurance.csv.",
+        "Bodily injury reported; mandatory adjuster review required."
+      ],
+      "disclaimer": "AI-generated assessment. Final claim validation remains subject to authorized human review."
+    }
+  }
+]

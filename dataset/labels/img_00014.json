@@ -1,0 +1,649 @@
+{
+ "id": "img_00014",
+ "claim_id": "CLM-0014",
+ "relations": {
+  "claim_id": "CLM-0014",
+  "policy_id": "POL-0014",
+  "insured_id": "INS-0010",
+  "vehicle_id": "VEH-0014",
+  "driver_id": "DRV-0010"
+ },
+ "image": "images/img_00014.png",
+ "width": 1964,
+ "height": 2360,
+ "scale": 2,
+ "fields": {
+  "nom_prenom": "SLAOUI Yassine",
+  "num_police": "2022/6038571",
+  "immatriculation": "10171-J-43",
+  "marque": "Ford Fiesta",
+  "tel_assure": "0666978480",
+  "date_heure_accident": "14/06/2024 13h17",
+  "date_mise_circulation": "09/08/2019",
+  "tel_conducteur": "06.66.97.84.80",
+  "num_permis": "32/309044",
+  "validite_permis": "04/03/2028",
+  "permis_expire": false,
+  "lieu_accident": "Rue de Fès, Marrakech",
+  "nature_sinistre": "cas_fortuit",
+  "points_de_choc": [
+   "GAUCHE",
+   "DROITE"
+  ],
+  "circonstances": "Un nid de poule m'a fait perdre le contrôle et la voiture a heurté un mur. Dommages sur le côté gauche et sur le côté droit.",
+  "premiere_declaration": "oui",
+  "type_declaration": "directe",
+  "conducteur_blesse": "non",
+  "autres_blesses": "non",
+  "ivresse": "non",
+  "vehicule_roulant": "oui",
+  "constat_amiable": "oui",
+  "constat_police": "non",
+  "pv_police": "non",
+  "recepisse": "non",
+  "appel_assistance": "non",
+  "appel_remorquage": "non",
+  "assistance_precision": "",
+  "remorquage_precision": ""
+ },
+ "writer": {
+  "font": "PatrickHand-Regular.ttf",
+  "color": [
+   0,
+   70,
+   170
+  ],
+  "size_mult": 0.96,
+  "mark": "scribble",
+  "zone_mark": "hatch"
+ },
+ "augmentation": {},
+ "annotations": [
+  {
+   "field": "nom_prenom",
+   "kind": "text",
+   "text": "SLAOUI Yassine",
+   "bbox": [
+    161,
+    268,
+    260,
+    42
+   ]
+  },
+  {
+   "field": "num_police",
+   "kind": "text",
+   "text": "2022/6038571",
+   "bbox": [
+    721,
+    266,
+    242,
+    39
+   ]
+  },
+  {
+   "field": "immatriculation",
+   "kind": "text",
+   "text": "10171-J-43",
+   "bbox": [
+    1283,
+    272,
+    186,
+    36
+   ]
+  },
+  {
+   "field": "marque",
+   "kind": "text",
+   "text": "Ford Fiesta",
+   "bbox": [
+    161,
+    397,
+    182,
+    37
+   ]
+  },
+  {
+   "field": "tel_assure",
+   "kind": "text",
+   "text": "0666978480",
+   "bbox": [
+    720,
+    399,
+    193,
+    33
+   ]
+  },
+  {
+   "field": "date_mise_circulation",
+   "kind": "text",
+   "text": "09/08/2019",
+   "bbox": [
+    1284,
+    399,
+    193,
+    44
+   ]
+  },
+  {
+   "field": "tel_conducteur",
+   "kind": "text",
+   "text": "06.66.97.84.80",
+   "bbox": [
+    163,
+    596,
+    202,
+    28
+   ]
+  },
+  {
+   "field": "num_permis",
+   "kind": "text",
+   "text": "32/309044",
+   "bbox": [
+    721,
+    592,
+    152,
+    34
+   ]
+  },
+  {
+   "field": "validite_permis",
+   "kind": "text",
+   "text": "04/03/2028",
+   "bbox": [
+    1522,
+    590,
+    168,
+    36
+   ]
+  },
+  {
+   "field": "lieu_accident",
+   "kind": "text",
+   "text": "Rue de Fès, Marrakech",
+   "bbox": [
+    162,
+    768,
+    355,
+    37
+   ]
+  },
+  {
+   "field": "date_heure_accident",
+   "kind": "text",
+   "text": "14/06/2024 13h17",
+   "bbox": [
+    720,
+    764,
+    301,
+    43
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "Un nid de poule m'a fait perdre le contrôle et la voiture a heurté un mur. Dommages sur le côté",
+   "bbox": [
+    169,
+    1330,
+    1629,
+    65
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text_line",
+   "text": "gauche et sur le côté droit.",
+   "bbox": [
+    167,
+    1381,
+    453,
+    52
+   ]
+  },
+  {
+   "field": "circonstances",
+   "kind": "text",
+   "text": "Un nid de poule m'a fait perdre le contrôle et la voiture a heurté un mur. Dommages sur le côté gauche et sur le côté droit.",
+   "bbox": [
+    167,
+    1330,
+    1631,
+    103
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "cas_fortuit",
+   "checked": true,
+   "bbox": [
+    155,
+    894,
+    31,
+    30
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "renversement",
+   "checked": false,
+   "bbox": [
+    160,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vandalisme",
+   "checked": false,
+   "bbox": [
+    160,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "collision",
+   "checked": false,
+   "bbox": [
+    160,
+    1004,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "bris_de_glace",
+   "checked": false,
+   "bbox": [
+    720,
+    894,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "vol",
+   "checked": false,
+   "bbox": [
+    720,
+    932,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "incendie",
+   "checked": false,
+   "bbox": [
+    720,
+    968,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "nature_sinistre",
+   "kind": "checkbox",
+   "option": "autres",
+   "checked": false,
+   "bbox": [
+    720,
+    1004,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    222,
+    1208,
+    24,
+    26
+   ]
+  },
+  {
+   "field": "premiere_declaration",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    460,
+    1208,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "intermediaire",
+   "checked": false,
+   "bbox": [
+    720,
+    1156,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "type_declaration",
+   "kind": "checkbox",
+   "option": "directe",
+   "checked": true,
+   "bbox": [
+    714,
+    1207,
+    32,
+    29
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    512,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "conducteur_blesse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    626,
+    1516,
+    26,
+    27
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1290,
+    1518,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "autres_blesses",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1396,
+    1517,
+    32,
+    27
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    616,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "ivresse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    729,
+    1578,
+    27,
+    28
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    1558,
+    1577,
+    25,
+    25
+   ]
+  },
+  {
+   "field": "vehicule_roulant",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    1672,
+    1578,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": true,
+   "bbox": [
+    497,
+    1728,
+    32,
+    32
+   ]
+  },
+  {
+   "field": "constat_amiable",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": false,
+   "bbox": [
+    600,
+    1734,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    520,
+    1794,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "constat_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    622,
+    1793,
+    25,
+    26
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    658,
+    1854,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "pv_police",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    760,
+    1854,
+    25,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    840,
+    1916,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "recepisse",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    940,
+    1913,
+    29,
+    29
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1362,
+    1708,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_assistance",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1476,
+    1708,
+    25,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "oui",
+   "checked": false,
+   "bbox": [
+    1396,
+    1856,
+    24,
+    24
+   ]
+  },
+  {
+   "field": "appel_remorquage",
+   "kind": "checkbox",
+   "option": "non",
+   "checked": true,
+   "bbox": [
+    1508,
+    1852,
+    32,
+    28
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "GAUCHE",
+   "checked": true,
+   "bbox": [
+    1444,
+    834,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "DROITE",
+   "checked": true,
+   "bbox": [
+    1444,
+    966,
+    200,
+    48
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "ARRIERE",
+   "checked": false,
+   "bbox": [
+    1424,
+    882,
+    60,
+    84
+   ]
+  },
+  {
+   "field": "points_de_choc",
+   "kind": "zone",
+   "option": "AVANT",
+   "checked": false,
+   "bbox": [
+    1600,
+    882,
+    64,
+    84
+   ]
+  }
+ ]
+}
