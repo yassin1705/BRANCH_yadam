@@ -12,6 +12,7 @@ from PIL import Image
 
 from axa_yadam import STRUCTURED_SCHEMA, call_glm_ocr
 from axa_yadam.db import SyntheticClaimsDB
+from axa_yadam.evidence_store import EvidenceStore
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -538,6 +539,7 @@ class ClaimProcessingPipeline:
         policy_clauses: list[dict[str, Any]],
         fraud_analysis: dict[str, Any],
         policy_match: dict[str, Any],
+        evidence_ids: list[str] | None = None,
     ) -> dict[str, Any]:
         missing_docs: list[str] = []
         contradictions: list[str] = []
@@ -596,18 +598,6 @@ class ClaimProcessingPipeline:
             status = "COVERED"
             summary = f"Claim meets coverage criteria for {nature or 'declared peril'} with valid license and registry match."
 
-        supporting_evidence = [
-            f"Policyholder: {fields['nom_prenom']} (Policy {fields.get('num_police') or 'N/A'})"
-            if fields.get("nom_prenom")
-            else "",
-            f"Vehicle: {fields.get('marque') or 'N/A'} ({fields.get('immatriculation') or 'N/A'})"
-            if fields.get("marque")
-            else "",
-            f'Circumstances: "{fields["circonstances"]}"'
-            if fields.get("circonstances")
-            else "",
-        ]
-
         return {
             "status": status,
             "summary": summary,
@@ -616,7 +606,8 @@ class ClaimProcessingPipeline:
                 for c in policy_clauses
                 if c["applicability"] == "Applicable"
             ],
-            "supportingEvidence": [s for s in supporting_evidence if s],
+            "supportingEvidence": evidence_ids or [],
+            "evidenceIds": evidence_ids or [],
             "missingDocuments": missing_docs,
             "contradictionsDetected": contradictions,
             "fraudIndicators": [
@@ -625,6 +616,109 @@ class ClaimProcessingPipeline:
             "humanReviewReasons": human_reasons,
             "disclaimer": "AI-generated assessment. Final claim validation remains subject to authorized human review.",
         }
+
+    def build_evidence_store(
+        self,
+        claim_id: str,
+        source_document: str,
+        structured: dict[str, Any],
+        policy_clauses: list[dict[str, Any]],
+        policy_match: dict[str, Any],
+        damage_evaluation: dict[str, Any],
+        fraud_analysis: dict[str, Any],
+    ) -> tuple[EvidenceStore, list[str]]:
+        """Create the canonical evidence boundary used by the decision."""
+        store = EvidenceStore(claim_id=claim_id)
+        field_ids: dict[str, str] = {}
+        for item in structured.get("extractedFields", []):
+            key = str(item.get("key", "field"))
+            status = str(item.get("status", "extracted"))
+            field_ids[key] = store.add_field(
+                key,
+                item.get("value", ""),
+                source_document,
+                0.9 if status == "extracted" else 0.35,
+                status,
+            )
+            item["evidenceId"] = field_ids[key]
+
+        registry_id = store.add(
+            "ev-contract-registry",
+            "contract",
+            "Policy and vehicle registry match was confirmed."
+            if policy_match.get("found")
+            else "Policy and vehicle registry match was not confirmed.",
+            0.95 if policy_match.get("found") else 0.9,
+            "base_assurance.csv",
+            {"matched": bool(policy_match.get("found"))},
+        )
+        clause_ids: list[str] = []
+        for clause in policy_clauses:
+            code = str(clause.get("code", "clause"))
+            clause_evidence_id = store.add(
+                    f"ev-contract-{re.sub(r'[^a-z0-9-]', '-', code.lower())}",
+                    "contract",
+                    f"{code}: {clause.get('explanation', clause.get('title', ''))}",
+                    0.9 if clause.get("applicability") == "Applicable" else 0.6,
+                    str(clause.get("sourceReference", "")),
+                    {"code": code, "applicability": clause.get("applicability")},
+            )
+            clause["evidenceId"] = clause_evidence_id
+            clause_ids.append(clause_evidence_id)
+
+        damage_ids = [
+            store.add(
+                "ev-image-damage-summary",
+                "image",
+                f"Damage analysis estimated {damage_evaluation.get('total_estimated_cost_dh', 0)} DH.",
+                0.9 if damage_evaluation.get("details", {}).get("number_of_images", 0) else 0.3,
+                "damage-photos",
+                damage_evaluation,
+            )
+        ]
+        damage_evidence_id = damage_ids[0]
+        damage_evaluation["evidenceId"] = damage_evidence_id
+        damage_evidence_ids: dict[str, str] = {}
+        for damage_type, count in damage_evaluation.get("details", {}).get("detected_instances", {}).items():
+            if count:
+                instance_evidence_id = store.add(
+                        f"ev-image-damage-{re.sub(r'[^a-z0-9-]', '-', str(damage_type).lower())}",
+                        "image",
+                        f"Detected {count} {damage_type} damage instance(s).",
+                        0.8,
+                        "damage-photos",
+                        {"damage_type": damage_type, "count": count},
+                )
+                damage_evidence_ids[str(damage_type)] = instance_evidence_id
+                damage_ids.append(instance_evidence_id)
+        damage_evaluation["damageEvidenceIds"] = damage_evidence_ids
+
+        fraud_ids: list[str] = []
+        for indicator in fraud_analysis.get("indicators", []):
+            indicator_id = str(indicator.get("id", "signal"))
+            fraud_evidence_id = store.add(
+                    f"ev-fraud-{re.sub(r'[^a-z0-9-]', '-', indicator_id.lower())}",
+                    "image" if "photo" in str(indicator).lower() else "form",
+                    f"{indicator.get('title', 'Fraud signal')}: {indicator.get('description', '')}",
+                    float(indicator.get("confidence", 0.5)),
+                    "fraud-detector",
+                    {"indicator_id": indicator_id, "severity": indicator.get("severity")},
+            )
+            indicator["evidenceId"] = fraud_evidence_id
+            fraud_ids.append(fraud_evidence_id)
+        store.fraud = {"score": float(fraud_analysis.get("score", 0)) / 100.0, "signals": fraud_ids}
+        issues = list(fraud_analysis.get("alerts", [])) + [
+            f"{i.get('title', 'Signal')}: {i.get('description', '')}"
+            for i in fraud_analysis.get("indicators", [])
+        ]
+        store.consistency = {
+            "status": "inconsistent" if fraud_ids else ("ambiguous" if issues else "consistent"),
+            "issues": issues,
+        }
+        store.validate()
+        refs = [field_ids[key] for key in ("nom_prenom", "num_police", "immatriculation", "circonstances") if key in field_ids]
+        refs.extend([registry_id, *clause_ids, *damage_ids, *fraud_ids])
+        return store, refs
 
     def run(self, filename: str, mime_type: str, raw_bytes: bytes) -> dict[str, Any]:
         return self.run_bundle(
@@ -784,8 +878,17 @@ class ClaimProcessingPipeline:
         fraud_analysis = self.assess_fraud_risk(
             fields, policy_match, damage_photo_paths=damage_photo_paths
         )
+        evidence_store, evidence_ids = self.build_evidence_store(
+            claim_id,
+            primary_doc_name,
+            structured,
+            policy_clauses,
+            policy_match,
+            damage_evaluation,
+            fraud_analysis,
+        )
         decision = self.generate_decision(
-            fields, policy_clauses, fraud_analysis, policy_match
+            fields, policy_clauses, fraud_analysis, policy_match, evidence_ids
         )
 
         claim_record: dict[str, Any] = {
@@ -802,6 +905,7 @@ class ClaimProcessingPipeline:
             "fields": fields,
             "extractedFields": structured["extractedFields"],
             "evidenceSnippets": structured["evidenceSnippets"],
+            "evidenceStore": evidence_store.to_dict(),
             "policyClauses": policy_clauses,
             "damageEvaluation": damage_evaluation,
             "fraudAnalysis": fraud_analysis,
@@ -847,11 +951,31 @@ class ClaimProcessingPipeline:
         fraud_analysis = self.assess_fraud_risk(
             fields, policy_match, damage_photo_paths=damage_photo_paths
         )
+        structured = {
+            "extractedFields": [
+                {**item, "value": item.get("value", "")} for item in existing.get("extractedFields", [])
+            ]
+        }
+        source_document = next(
+            (doc.get("name") for doc in existing.get("documents", []) if doc.get("role") == "declaration"),
+            "declaration.pdf",
+        )
+        damage_evaluation = existing.get("damageEvaluation") or {
+            "damages": {}, "estimated_costs_dh": {}, "total_estimated_cost_dh": 0,
+            "details": {"number_of_images": len(damage_photo_paths), "detected_instances": {}},
+        }
+        evidence_store, evidence_ids = self.build_evidence_store(
+            claim_id, source_document, structured, policy_clauses, policy_match, damage_evaluation, fraud_analysis
+        )
         decision = self.generate_decision(
-            fields, policy_clauses, fraud_analysis, policy_match
+            fields, policy_clauses, fraud_analysis, policy_match, evidence_ids
         )
 
         updated_extracted = []
+        evidence_by_field = {
+            item.get("key"): item.get("evidenceId")
+            for item in structured.get("extractedFields", [])
+        }
         for item in existing.get("extractedFields", []):
             key = item.get("key")
             val = fields.get(key)
@@ -867,6 +991,7 @@ class ClaimProcessingPipeline:
                     "value": str_val,
                     "status": "extracted" if str_val else "missing",
                     "note": None,
+                    "evidenceId": evidence_by_field.get(key),
                 }
             )
 
@@ -878,6 +1003,7 @@ class ClaimProcessingPipeline:
             "extractedFields": updated_extracted,
             "policyClauses": policy_clauses,
             "fraudAnalysis": fraud_analysis,
+            "evidenceStore": evidence_store.to_dict(),
             "decision": decision,
         }
         self.db.save_claim(updated_claim)

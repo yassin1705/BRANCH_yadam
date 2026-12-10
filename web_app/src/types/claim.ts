@@ -82,6 +82,7 @@ export interface ExtractedFieldItem {
   sourceDocument: string
   evidenceSnippet?: string
   note?: string
+  evidenceId?: string
 }
 
 export type ClauseApplicability = 'Applicable' | 'Not Applicable' | 'Requires Verification'
@@ -94,6 +95,7 @@ export interface PolicyClauseEvaluation {
   applicability: ClauseApplicability
   explanation: string
   sourceReference: string
+  evidenceId?: string
 }
 
 export interface FraudIndicator {
@@ -103,6 +105,7 @@ export interface FraudIndicator {
   description: string
   evidence: string
   confidence?: number
+  evidenceId?: string
 }
 
 export interface FraudAnalysis {
@@ -124,6 +127,8 @@ export interface DamageEvaluation {
     detected_instances: Record<string, number>
   }
   unavailableReason?: string
+  evidenceId?: string
+  damageEvidenceIds?: Record<string, string>
 }
 
 export interface DecisionExplanation {
@@ -131,6 +136,7 @@ export interface DecisionExplanation {
   summary: string
   applicableClauses: string[]
   supportingEvidence: string[]
+  evidenceIds?: string[]
   missingDocuments: string[]
   contradictionsDetected: string[]
   fraudIndicators: string[]
@@ -145,6 +151,26 @@ export interface EvidenceSnippet {
   documentName: string
   page: number
   confidence?: number
+}
+
+export interface EvidenceRecord {
+  evidence_id: string
+  source_type: 'form' | 'image' | 'pdf' | 'audio' | 'contract'
+  source_ref?: string
+  claim: string
+  confidence: number
+  attributes?: Record<string, unknown>
+}
+
+export interface EvidenceStore {
+  claim_id: string
+  domain: 'auto'
+  evidences: EvidenceRecord[]
+  fraud: { score: number; signals: string[] }
+  consistency: {
+    status: 'consistent' | 'ambiguous' | 'inconsistent'
+    issues: string[]
+  }
 }
 
 export interface ClaimDocument {
@@ -178,6 +204,7 @@ export interface ClaimRecord {
   fields: ClaimFormFields
   extractedFields: ExtractedFieldItem[]
   evidenceSnippets: EvidenceSnippet[]
+  evidenceStore?: EvidenceStore
   policyClauses: PolicyClauseEvaluation[]
   damageEvaluation?: DamageEvaluation
   fraudAnalysis: FraudAnalysis
