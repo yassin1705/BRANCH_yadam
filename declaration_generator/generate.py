@@ -7,7 +7,7 @@ Usage :
     python generate.py --csv assures.csv --n 8 --out preview --debug   # avec boîtes englobantes dessinées
 
 Sortie :
-    <out>/images/img_00001.png        formulaire rempli
+    <out>/images/img_00001.pdf       formulaire rempli
     <out>/labels/img_00001.json       vérité terrain (valeurs + bounding boxes)
     <out>/annotations.jsonl           tous les labels, 1 ligne par image
     <out>/fraude.csv                  image, fraude (oui/non)
@@ -679,8 +679,15 @@ def gen_one(job):
         a["bbox"] = [int(round(v)) for v in (a["bbox"][0], a["bbox"][1], a["bbox"][2] - a["bbox"][0], a["bbox"][3] - a["bbox"][1])]  # x, y, w, h
     name = f"img_{i:05d}"
     out = Path(out)
-    cv2.imwrite(str(out / "images" / f"{name}.png"), cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
-    label = dict(id=name, image=f"images/{name}.png", width=img.shape[1], height=img.shape[0], scale=S,
+    # Keep the generated form visually identical, but store the declaration as a PDF.
+    # The PDF contains the rendered form as a single full-page image, preserving the
+    # handwriting, check marks, dimensions, and annotation coordinates.
+    Image.fromarray(img).save(
+        out / "images" / f"{name}.pdf",
+        format="PDF",
+        resolution=150.0,
+    )
+    label = dict(id=name, image=f"images/{name}.pdf", width=img.shape[1], height=img.shape[0], scale=S,
                  fraude=bool(types_fraude), types_fraude=types_fraude,
                  fields=rec, writer=persona, augmentation=aug_info, annotations=ann)
     (out / "labels" / f"{name}.json").write_text(json.dumps(label, ensure_ascii=False, indent=1, default=lambda o: list(o) if isinstance(o, tuple) else str(o)), encoding="utf-8")
@@ -718,7 +725,7 @@ def generer_dataset(n, p_fraude, csv_assures, out="dataset", seed=0, scale=2, au
         writer.writeheader()
         for k, (label, warns) in enumerate(p.imap(gen_one, jobs, chunksize=4), 1):
             f.write(json.dumps(label, ensure_ascii=False, default=lambda o: list(o) if isinstance(o, tuple) else str(o)) + "\n")
-            writer.writerow({"image": f"{label['id']}.png", "fraude": "oui" if label["fraude"] else "non"})
+            writer.writerow({"image": f"{label['id']}.pdf", "fraude": "oui" if label["fraude"] else "non"})
             nb_fraudes += label["fraude"]
             for w in warns: print(f"[warn] {label['id']}: {w}")
             if k % 50 == 0 or k == n: print(f"{k}/{n}")

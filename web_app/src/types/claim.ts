@@ -110,6 +110,19 @@ export interface FraudAnalysis {
   level: FraudRiskLevel
   indicators: FraudIndicator[]
   summary: string
+  criteriaScores?: Record<string, number | null>
+  alerts?: string[]
+  unavailableReason?: string
+}
+
+export interface DamageEvaluation {
+  damages: Record<string, number>
+  estimated_costs_dh: Record<string, number>
+  total_estimated_cost_dh: number
+  details: {
+    number_of_images: number
+    detected_instances: Record<string, number>
+  }
   unavailableReason?: string
 }
 
@@ -137,6 +150,9 @@ export interface EvidenceSnippet {
 export interface ClaimDocument {
   id: string
   name: string
+  originalName?: string
+  convertedFrom?: string
+  role?: 'declaration' | 'damage_photo'
   mimeType: string
   size: number
   status: 'ready' | 'processing' | 'processed' | 'failed'
@@ -151,6 +167,7 @@ export type ClaimDataSource = 'live-glm-ocr' | 'backend-api' | 'dataset-demo'
 export interface ClaimRecord {
   id: string
   claimId: string
+  folderName?: string
   policyId: string
   vehicleId: string
   submissionDate: string
@@ -162,6 +179,7 @@ export interface ClaimRecord {
   extractedFields: ExtractedFieldItem[]
   evidenceSnippets: EvidenceSnippet[]
   policyClauses: PolicyClauseEvaluation[]
+  damageEvaluation?: DamageEvaluation
   fraudAnalysis: FraudAnalysis
   decision: DecisionExplanation
 }

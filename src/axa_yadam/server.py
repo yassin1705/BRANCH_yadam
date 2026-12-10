@@ -1,12 +1,14 @@
 import base64
 import json
+import mimetypes
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from axa_yadam.db import SyntheticClaimsDB
-from axa_yadam.pipeline import ClaimProcessingPipeline, PipelineError
+from axa_yadam.pipeline import CLAIMS_FILES_DIR, ClaimProcessingPipeline, PipelineError
 
 db = SyntheticClaimsDB()
 pipeline = ClaimProcessingPipeline(db)
@@ -71,6 +73,27 @@ class YadamRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, claim)
             return
 
+        if path.startswith("/api/files/"):
+            rel = unquote(path.removeprefix("/api/files/")).strip("/")
+            parts = rel.split("/", 1)
+            if len(parts) != 2:
+                self._send_json(400, {"error": "Invalid file path"})
+                return
+            claim_id, fname = parts
+            safe_path = (CLAIMS_FILES_DIR / Path(claim_id).name / Path(fname).name).resolve()
+            if not str(safe_path).startswith(str(CLAIMS_FILES_DIR.resolve())) or not safe_path.is_file():
+                self._send_json(404, {"error": "File not found"})
+                return
+            data = safe_path.read_bytes()
+            ctype, _ = mimetypes.guess_type(str(safe_path))
+            self.send_response(200)
+            self.send_header("Content-Type", ctype or "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
         if path == "/api/activity":
             self._send_json(200, db.list_activity())
             return
@@ -118,16 +141,34 @@ class YadamRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
-        if path != "/api/claims/process":
+        if path not in {"/api/claims/process", "/api/claims/process-folder"}:
             self._send_json(404, {"error": "Not found"})
             return
 
         length = int(self.headers.get("Content-Length", "0"))
         try:
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            filename = str(payload.get("filename") or "document.png")
-            mime_type = str(payload.get("mimeType") or "image/png")
-            raw_bytes = base64.b64decode(str(payload.get("contentBase64") or ""))
+            if path == "/api/claims/process-folder" or isinstance(payload.get("files"), list):
+                folder_name = payload.get("folderName")
+                raw_files = payload.get("files") or []
+                bundle = []
+                for item in raw_files:
+                    bundle.append(
+                        {
+                            "filename": str(item.get("filename") or "document.png"),
+                            "mimeType": str(item.get("mimeType") or "image/png"),
+                            "rawBytes": base64.b64decode(str(item.get("contentBase64") or "")),
+                        }
+                    )
+            else:
+                folder_name = None
+                bundle = [
+                    {
+                        "filename": str(payload.get("filename") or "document.png"),
+                        "mimeType": str(payload.get("mimeType") or "image/png"),
+                        "rawBytes": base64.b64decode(str(payload.get("contentBase64") or "")),
+                    }
+                ]
         except Exception as exc:
             self._send_json(
                 400,
@@ -135,13 +176,13 @@ class YadamRequestHandler(BaseHTTPRequestHandler):
                     "stage": "validation",
                     "title": "Invalid Request Payload",
                     "message": str(exc),
-                    "recovery": "Re-upload a valid image file.",
+                    "recovery": "Re-upload valid image/PDF files.",
                 },
             )
             return
 
         try:
-            claim = pipeline.run(filename, mime_type, raw_bytes)
+            claim = pipeline.run_bundle(bundle, folder_name=folder_name)
             self._send_json(200, claim)
         except PipelineError as err:
             self._send_json(

@@ -25,6 +25,7 @@ type DetailTab =
   | 'verification'
   | 'evidence'
   | 'extracted'
+  | 'damage'
   | 'policy'
   | 'fraud'
   | 'decision'
@@ -34,6 +35,7 @@ const TABS: Array<{ id: DetailTab; label: string }> = [
   { id: 'verification', label: 'Verification' },
   { id: 'evidence', label: 'Documents & Evidence' },
   { id: 'extracted', label: 'Extracted Information' },
+  { id: 'damage', label: 'Damage & Cost' },
   { id: 'policy', label: 'Insurance Policy' },
   { id: 'fraud', label: 'Fraud Analysis' },
   { id: 'decision', label: 'Decision & Explanation' },
@@ -193,6 +195,17 @@ export function ClaimDetailsView({ claim: initialClaim }: { claim: ClaimRecord }
                   {formatNatureSinistre(claim.fields.nature_sinistre)}
                 </dd>
               </div>
+              {claim.damageEvaluation && (
+                <div className="p-3 rounded-md bg-[#F7F9FC] border border-[#E6EBF2]">
+                  <dt className="text-[#738198]">Estimated Repair Cost (YOLO)</dt>
+                  <dd className="mt-1 font-mono-tabular font-semibold text-[#173F75]">
+                    {claim.damageEvaluation.total_estimated_cost_dh.toLocaleString()} DH
+                    <span className="ml-1.5 text-[11px] font-normal text-[#738198]">
+                      ({claim.damageEvaluation.details.number_of_images} photo(s))
+                    </span>
+                  </dd>
+                </div>
+              )}
             </dl>
           </Card>
 
@@ -255,6 +268,63 @@ export function ClaimDetailsView({ claim: initialClaim }: { claim: ClaimRecord }
             )
           })}
         </div>
+      )}
+
+      {activeTab === 'damage' && (
+        <Card padding="md" className="space-y-4">
+          <CardHeader
+            title="Damage & Repair Cost Evaluation"
+            description="Automated vehicle damage detection via YOLOv11-seg (models/yolov11-seg-cardd.pt) and repair cost estimation."
+            action={
+              claim.damageEvaluation ? (
+                <span className="text-sm font-mono-tabular font-semibold text-[#173F75] bg-[#EAF1FA] px-2.5 py-1 rounded">
+                  Total: {claim.damageEvaluation.total_estimated_cost_dh.toLocaleString()} DH
+                </span>
+              ) : undefined
+            }
+          />
+          {!claim.damageEvaluation ? (
+            <p className="text-xs text-[#738198]">
+              No damage cost evaluation was recorded for this claim.
+            </p>
+          ) : claim.damageEvaluation.unavailableReason ? (
+            <div className="p-3 rounded-md bg-[#FFFAEB] border border-[#FEDF89] text-xs text-[#7A2E0E]">
+              {claim.damageEvaluation.unavailableReason}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs text-[#738198]">
+                Evaluated <strong>{claim.damageEvaluation.details.number_of_images}</strong> damage photo(s).
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {Object.entries(claim.damageEvaluation.estimated_costs_dh).map(([damageType, cost]) => {
+                  const count = claim.damageEvaluation?.details.detected_instances[damageType] ?? 0
+                  const detected = (claim.damageEvaluation?.damages[damageType] ?? 0) > 0
+                  return (
+                    <div
+                      key={damageType}
+                      className={`p-3 rounded-md border text-xs ${
+                        detected
+                          ? 'bg-[#EAF1FA]/40 border-[#C7DAEE]'
+                          : 'bg-[#F7F9FC] border-[#E6EBF2] opacity-70'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold capitalize text-[#172B45]">{damageType}</span>
+                        <span className="font-mono-tabular font-semibold text-[#173F75]">
+                          {cost.toLocaleString()} DH
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#738198] mt-1">
+                        {detected ? `${count} instance(s) detected` : 'Not detected'}
+                      </p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+        </Card>
       )}
 
       {activeTab === 'policy' && (

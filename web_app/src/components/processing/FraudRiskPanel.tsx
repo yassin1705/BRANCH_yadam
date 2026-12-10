@@ -38,6 +38,37 @@ export function FraudRiskPanel({ analysis }: { analysis: FraudAnalysis }) {
         <p className="text-xs text-[#738198] mt-2.5 leading-relaxed">{analysis.summary}</p>
       </div>
 
+      {analysis.criteriaScores && Object.keys(analysis.criteriaScores).length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {Object.entries(analysis.criteriaScores).map(([key, val]) => (
+            <div
+              key={key}
+              className="p-2.5 rounded-md bg-white border border-[#E6EBF2] text-xs"
+            >
+              <span className="text-[11px] uppercase tracking-wider text-[#738198] block">
+                {key}
+              </span>
+              <span className="mt-0.5 block font-mono-tabular font-semibold text-[#172B45]">
+                {val === null || val === undefined ? 'Not evaluated' : `${Math.round(val * 100)} / 100`}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {analysis.alerts && analysis.alerts.length > 0 && (
+        <div className="p-3 rounded-md bg-[#FFFAEB] border border-[#FEDF89] space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B54708]">
+            Data Quality Alerts ({analysis.alerts.length})
+          </p>
+          <ul className="text-xs text-[#7A2E0E] list-disc list-inside space-y-0.5">
+            {analysis.alerts.map((al, i) => (
+              <li key={i}>{al}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {analysis.indicators.length === 0 ? (
         <div className="flex items-center gap-2 text-xs text-[#067647] bg-[#ECFDF3] border border-[#ABEFC6] rounded-md p-3">
           <ShieldCheck className="w-4 h-4 shrink-0" />

@@ -3,8 +3,15 @@ name = "axa-yadam"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.15"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=10.0.0",
+    "geopy>=2.4.0",
+    "numpy>=1.26.0",
+    "ultralytics>=8.3.0",
+    "opencv-python-headless>=4.10.0",
+    "pymupdf>=1.24.0",
+]
 
 [project.scripts]
 axa-yadam = "axa_yadam:main"

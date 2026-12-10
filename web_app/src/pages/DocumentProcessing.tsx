@@ -1,5 +1,5 @@
-import { AlertCircle, BrainCircuit, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { AlertCircle, BrainCircuit, FolderCheck, RotateCcw } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { ClaimDetailsView } from '../components/claims/ClaimDetailsView'
 import { Button } from '../components/common/Button'
 import { Card } from '../components/common/Card'
@@ -7,8 +7,8 @@ import { useToast } from '../components/common/Toast'
 import { AppLayout } from '../components/layout/AppLayout'
 import { ProcessingPipeline } from '../components/processing/ProcessingPipeline'
 import { UploadedFileList } from '../components/processing/UploadedFileList'
-import { UploadZone } from '../components/processing/UploadZone'
-import { BackendApiError, processClaimFile } from '../services/claimsService'
+import { UploadZone, type DroppedFileItem } from '../components/processing/UploadZone'
+import { BackendApiError, processClaimFolder } from '../services/claimsService'
 import { validateDocumentFile } from '../services/ocrService'
 import type {
   ClaimDocument,
@@ -21,19 +21,33 @@ import type {
 interface SelectedFileEntry {
   doc: ClaimDocument
   file: File
+  folderGroup: string
+}
+
+const IMG_TO_PDF_RE = /^img_\d+\.(png|jpe?g)$/i
+
+function inferFolderGroup(relativePath: string): string {
+  const parts = relativePath.split('/').filter(Boolean)
+  if (parts.length >= 3) {
+    return parts[parts.length - 2]
+  }
+  if (parts.length === 2) {
+    return parts[0]
+  }
+  return 'Claim Bundle'
 }
 
 const INITIAL_STAGES: PipelineStage[] = [
   {
     id: 'validation',
-    title: 'Document Validation',
-    description: 'Verifying file format, size constraints, and readability.',
+    title: 'Document & Folder Ingestion',
+    description: 'Validating claim folder files and converting img_xxxx.png scans to PDF.',
     status: 'Pending',
   },
   {
     id: 'ocr',
     title: 'OCR & Information Extraction',
-    description: 'Running GLM-OCR text recognition on uploaded claim documents.',
+    description: 'Running GLM-OCR text recognition on declaration documents.',
     status: 'Pending',
   },
   {
@@ -44,14 +58,14 @@ const INITIAL_STAGES: PipelineStage[] = [
   },
   {
     id: 'policy',
-    title: 'Policy Clause Identification',
-    description: 'Evaluating applicable automobile policy conditions and exclusions.',
+    title: 'Policy & Damage Cost Evaluation',
+    description: 'Matching policy clauses and running YOLO damage cost estimation.',
     status: 'Pending',
   },
   {
     id: 'fraud',
     title: 'Fraud Risk Assessment',
-    description: 'Screening for license expiration, duplicate declarations, and inconsistencies.',
+    description: 'Evaluating form consistency, EXIF photo metadata, and CV damage alignment.',
     status: 'Pending',
   },
   {
@@ -73,7 +87,28 @@ export function DocumentProcessing() {
     message: string
     recovery: string
   } | null>(null)
-  const [resultClaim, setResultClaim] = useState<ClaimRecord | null>(null)
+  const [resultClaims, setResultClaims] = useState<ClaimRecord[]>([])
+  const [activeClaimIdx, setActiveClaimIdx] = useState(0)
+
+  const resultClaim = resultClaims[activeClaimIdx] ?? null
+
+  const folderGroups = useMemo(() => {
+    const map = new Map<string, SelectedFileEntry[]>()
+    for (const entry of entries) {
+      const list = map.get(entry.folderGroup) ?? []
+      list.push(entry)
+      map.set(entry.folderGroup, list)
+    }
+    return Array.from(map.entries()).map(([folderName, items]) => ({
+      folderName,
+      items,
+    }))
+  }, [entries])
+
+  const pdfConversionCount = useMemo(
+    () => entries.filter((e) => IMG_TO_PDF_RE.test(e.file.name)).length,
+    [entries]
+  )
 
   const updateStage = (id: PipelineStageId, status: ProcessingStatus, detail?: string) => {
     setStages((prev) =>
@@ -81,29 +116,44 @@ export function DocumentProcessing() {
     )
   }
 
-  const handleFilesSelected = (fileList: FileList | File[]) => {
+  const handleFilesSelected = (input: FileList | File[] | DroppedFileItem[]) => {
     setErrorState(null)
-    const incoming = Array.from(fileList)
+    const rawItems: DroppedFileItem[] = Array.from(input as ArrayLike<File | DroppedFileItem>).map(
+      (item) => {
+        if ('file' in item && 'relativePath' in item) {
+          return item
+        }
+        const f = item as File
+        const rel = (f as File & { webkitRelativePath?: string }).webkitRelativePath || f.name
+        return { file: f, relativePath: rel }
+      }
+    )
+
     const accepted: SelectedFileEntry[] = []
 
-    for (const file of incoming) {
+    for (const { file, relativePath } of rawItems) {
+      if (file.name.startsWith('.') || file.name === 'Thumbs.db') {
+        continue
+      }
       const check = validateDocumentFile(file)
       if (!check.valid) {
         addToast({ tone: 'error', title: check.title, description: check.message })
         setErrorState({
           title: check.title,
           message: check.message,
-          recovery: 'Select a valid PNG, JPG, or JPEG file under 15 MB.',
+          recovery: 'Select a valid PNG, JPG, JPEG, or PDF file under 15 MB.',
         })
         continue
       }
 
       const previewUrl = URL.createObjectURL(file)
+      const folderGroup = inferFolderGroup(relativePath)
       accepted.push({
         file,
+        folderGroup,
         doc: {
           id: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          name: file.name,
+          name: relativePath !== file.name ? `${folderGroup}/${file.name}` : file.name,
           mimeType: file.type || 'application/octet-stream',
           size: file.size,
           status: 'ready',
@@ -114,7 +164,8 @@ export function DocumentProcessing() {
 
     if (accepted.length > 0) {
       setEntries((prev) => [...prev, ...accepted])
-      setResultClaim(null)
+      setResultClaims([])
+      setActiveClaimIdx(0)
       setStages(INITIAL_STAGES)
     }
   }
@@ -134,54 +185,84 @@ export function DocumentProcessing() {
     setEntries([])
     setStages(INITIAL_STAGES)
     setErrorState(null)
-    setResultClaim(null)
+    setResultClaims([])
+    setActiveClaimIdx(0)
   }
 
   const handleAnalyze = async () => {
-    if (entries.length === 0) return
+    if (folderGroups.length === 0) return
 
     setIsProcessing(true)
     setErrorState(null)
-    setResultClaim(null)
+    setResultClaims([])
+    setActiveClaimIdx(0)
     setStages(INITIAL_STAGES)
 
-    const primary = entries[0]
+    const processed: ClaimRecord[] = []
+
     try {
-      updateStage('validation', 'Completed', `${primary.doc.name} validated.`)
-      updateStage('ocr', 'In Progress', `Running GLM-OCR pipeline on ${primary.doc.name}...`)
-      setEntries((prev) =>
-        prev.map((e, i) => (i === 0 ? { ...e, doc: { ...e.doc, status: 'processing' } } : e))
-      )
+      for (let i = 0; i < folderGroups.length; i++) {
+        const group = folderGroups[i]
+        const label =
+          folderGroups.length > 1
+            ? `[${i + 1}/${folderGroups.length}] ${group.folderName}`
+            : group.folderName
 
-      const claim = await processClaimFile(primary.file)
+        updateStage(
+          'validation',
+          'Completed',
+          `${label}: ${group.items.length} file(s) validated & img_xxxx.png converted to PDF.`
+        )
+        updateStage('ocr', 'In Progress', `Running GLM-OCR + YOLO + Fraud pipeline on ${label}...`)
 
-      // Preserve local previewUrl for EvidenceViewer
-      if (claim.documents[0] && primary.doc.previewUrl) {
-        claim.documents[0].previewUrl = primary.doc.previewUrl
+        setEntries((prev) =>
+          prev.map((e) =>
+            e.folderGroup === group.folderName
+              ? { ...e, doc: { ...e.doc, status: 'processing' } }
+              : e
+          )
+        )
+
+        const claim = await processClaimFolder(
+          group.items.map((item) => item.file),
+          group.folderName
+        )
+
+        processed.push(claim)
+
+        setEntries((prev) =>
+          prev.map((e) =>
+            e.folderGroup === group.folderName
+              ? { ...e, doc: { ...e.doc, status: 'processed' } }
+              : e
+          )
+        )
       }
 
+      const last = processed[processed.length - 1]
       updateStage('ocr', 'Completed', 'Unstructured OCR text extracted.')
       updateStage('structuring', 'Completed', 'Mapped 29 schema fields.')
       updateStage(
         'policy',
         'Completed',
-        `${claim.policyClauses.filter((c) => c.applicability === 'Applicable').length} applicable clause(s) identified.`
+        `${last.policyClauses.filter((c) => c.applicability === 'Applicable').length} clause(s) · Est. repair ${last.damageEvaluation?.total_estimated_cost_dh ?? 0} DH.`
       )
       updateStage(
         'fraud',
         'Completed',
-        `Risk score ${claim.fraudAnalysis.score}/100 (${claim.fraudAnalysis.level}).`
+        `Risk score ${last.fraudAnalysis.score}/100 (${last.fraudAnalysis.level}).`
       )
-      updateStage('decision', 'Completed', `Recommendation: ${claim.decision.status}.`)
+      updateStage('decision', 'Completed', `Recommendation: ${last.decision.status}.`)
 
-      setEntries((prev) =>
-        prev.map((e) => ({ ...e, doc: { ...e.doc, status: 'processed' } }))
-      )
-      setResultClaim(claim)
+      setResultClaims(processed)
+      setActiveClaimIdx(0)
       addToast({
         tone: 'success',
-        title: `Claim ${claim.claimId} saved`,
-        description: `Recommendation: ${claim.decision.status}`,
+        title:
+          processed.length === 1
+            ? `Claim ${last.claimId} saved`
+            : `${processed.length} claims processed & saved`,
+        description: `Recommendation: ${last.decision.status}`,
       })
     } catch (err) {
       const apiErr = err instanceof BackendApiError ? err : null
@@ -200,6 +281,9 @@ export function DocumentProcessing() {
       )
       setErrorState({ title, message, recovery })
       addToast({ tone: 'error', title, description: message })
+      if (processed.length > 0) {
+        setResultClaims(processed)
+      }
     } finally {
       setIsProcessing(false)
     }
@@ -208,7 +292,7 @@ export function DocumentProcessing() {
   return (
     <AppLayout
       title="Document Processing"
-      subtitle="Submit an automobile insurance claim for intelligent extraction, analysis, and explainable evaluation."
+      subtitle="Submit a claim folder or documents for OCR extraction, PDF conversion, damage cost evaluation, and fraud screening."
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -217,8 +301,7 @@ export function DocumentProcessing() {
               Document Processing
             </h2>
             <p className="text-xs text-[#738198] mt-0.5">
-              Submit an automobile insurance claim for intelligent extraction, analysis, and
-              explainable evaluation.
+              Upload a claim folder (such as <code className="font-mono-tabular">data/claims/fraud</code>) to convert <code className="font-mono-tabular">img_xxxx.png</code> scans to PDF and run all AI modules.
             </p>
           </div>
           {(entries.length > 0 || resultClaim) && (
@@ -239,6 +322,20 @@ export function DocumentProcessing() {
             <div className="lg:col-span-7 space-y-4">
               <Card padding="md" className="space-y-4">
                 <UploadZone onFilesSelected={handleFilesSelected} disabled={isProcessing} />
+
+                {folderGroups.length > 0 && (
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-[#EAF1FA]/60 border border-[#C7DAEE] text-xs text-[#173F75]">
+                    <div className="flex items-center gap-2">
+                      <FolderCheck className="w-4 h-4 shrink-0" />
+                      <span>
+                        Detected <strong>{folderGroups.length}</strong> claim folder(s) ·{' '}
+                        <strong>{pdfConversionCount}</strong>{' '}
+                        <code className="font-mono-tabular">img_xxxx.png</code> file(s) will be converted to PDF
+                      </span>
+                    </div>
+                  </div>
+                )}
+
                 <UploadedFileList
                   documents={entries.map((e) => e.doc)}
                   onRemove={handleRemoveFile}
@@ -247,14 +344,18 @@ export function DocumentProcessing() {
 
                 <div className="flex items-center justify-between pt-2 border-t border-[#E6EBF2]">
                   <span className="text-[11px] text-[#738198]">
-                    Backend pipeline + <span className="font-mono-tabular">glm-ocr</span>
+                    GLM-OCR + YOLO Cost Estimator + Fraud Detector
                   </span>
                   <Button
-                    onClick={handleAnalyze}
+                    onClick={() => void handleAnalyze()}
                     disabled={entries.length === 0 || isProcessing}
                     icon={<BrainCircuit className="w-4 h-4" />}
                   >
-                    {isProcessing ? 'Analyzing Claim...' : 'Analyze Claim'}
+                    {isProcessing
+                      ? 'Analyzing Claim(s)...'
+                      : folderGroups.length > 1
+                      ? `Analyze ${folderGroups.length} Claims`
+                      : 'Analyze Claim'}
                   </Button>
                 </div>
               </Card>
@@ -280,7 +381,29 @@ export function DocumentProcessing() {
           </div>
         )}
 
-        {resultClaim && <ClaimDetailsView claim={resultClaim} />}
+        {resultClaims.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-[#F7F9FC] border border-[#E6EBF2]">
+            <span className="text-xs font-medium text-[#738198] mr-1">
+              Processed Claims ({resultClaims.length}):
+            </span>
+            {resultClaims.map((c, idx) => (
+              <button
+                key={c.claimId}
+                type="button"
+                onClick={() => setActiveClaimIdx(idx)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  idx === activeClaimIdx
+                    ? 'bg-[#173F75] text-white'
+                    : 'bg-white border border-[#E6EBF2] text-[#172B45] hover:bg-[#EAF1FA]'
+                }`}
+              >
+                {c.folderName ? `${c.folderName} (${c.claimId})` : c.claimId}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {resultClaim && <ClaimDetailsView key={resultClaim.claimId} claim={resultClaim} />}
       </div>
     </AppLayout>
   )

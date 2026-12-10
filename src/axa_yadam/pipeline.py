@@ -1,10 +1,26 @@
 import base64
+import io
 import json
+import re
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
+
+import numpy as np
+from PIL import Image
 
 from axa_yadam import STRUCTURED_SCHEMA, call_glm_ocr
 from axa_yadam.db import SyntheticClaimsDB
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+DECLARATION_PATTERN = re.compile(r"^img_\d+\.(png|jpe?g|pdf)$", re.IGNORECASE)
+IMAGE_TO_PDF_PATTERN = re.compile(r"^img_\d+\.(png|jpe?g)$", re.IGNORECASE)
+DEFAULT_YOLO_MODEL = PROJECT_ROOT / "models" / "yolov11-seg-cardd.pt"
+CLAIMS_FILES_DIR = PROJECT_ROOT / "claims_files"
 
 
 class PipelineError(Exception):
@@ -16,14 +32,76 @@ class PipelineError(Exception):
         self.recovery = recovery
 
 
+def convert_image_bytes_to_pdf(raw_bytes: bytes) -> bytes:
+    """Convert PNG/JPEG image bytes into a single-page PDF."""
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        rgb = img.convert("RGB")
+        out = io.BytesIO()
+        rgb.save(out, format="PDF", resolution=150.0)
+        return out.getvalue()
+
+
+def render_pdf_first_page_to_png(pdf_bytes: bytes) -> bytes:
+    """Render the first page of a PDF to PNG bytes for GLM-OCR."""
+    try:
+        import fitz  # PyMuPDF
+    except ImportError as exc:
+        raise PipelineError(
+            "validation",
+            "PDF Rendering Unavailable",
+            "PyMuPDF (pymupdf) is required to extract images from uploaded PDF files.",
+            "Install pymupdf (uv sync) or upload img_xxxx.png directly.",
+        ) from exc
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    if doc.page_count == 0:
+        raise PipelineError(
+            "validation",
+            "Empty PDF Document",
+            "The uploaded PDF contains no pages.",
+            "Upload a non-empty PDF or PNG scan.",
+        )
+    page = doc.load_page(0)
+    pix = page.get_pixmap(dpi=180)
+    return pix.tobytes("png")
+
+
+def _image_bytes_to_bgr_array(raw_bytes: bytes) -> np.ndarray:
+    """Decode image bytes into an OpenCV-compatible BGR numpy.ndarray."""
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        rgb = np.array(img.convert("RGB"))
+    return rgb[:, :, ::-1].copy()
+
+
 class ClaimProcessingPipeline:
-    """Rule-based and GLM-OCR powered 6-step claim processing pipeline."""
+    """Connected 6-step claim processing pipeline (GLM-OCR + YOLO Cost + Fraud Detection)."""
 
     MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024
-    ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+    ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "pdf"}
 
     def __init__(self, db: SyntheticClaimsDB) -> None:
         self.db = db
+        self._damage_estimator: Any = None
+        self._damage_estimator_error: str | None = None
+
+    def _get_damage_estimator(self) -> tuple[Any, str | None]:
+        if self._damage_estimator is not None:
+            return self._damage_estimator, None
+        if self._damage_estimator_error is not None:
+            return None, self._damage_estimator_error
+
+        if not DEFAULT_YOLO_MODEL.is_file():
+            self._damage_estimator_error = f"YOLO model not found at {DEFAULT_YOLO_MODEL}"
+            return None, self._damage_estimator_error
+
+        try:
+            from cost_evaluation.DamageCostEstimator import DamageCostEstimator
+
+            self._damage_estimator = DamageCostEstimator(str(DEFAULT_YOLO_MODEL))
+            return self._damage_estimator, None
+        except Exception as exc:
+            self._damage_estimator_error = f"Could not load DamageCostEstimator: {exc}"
+            return None, self._damage_estimator_error
 
     # 01. Document Validation
     def validate_document(
@@ -34,26 +112,27 @@ class ClaimProcessingPipeline:
             "image/png",
             "image/jpeg",
             "image/jpg",
+            "application/pdf",
         }:
             raise PipelineError(
                 "validation",
                 "Unsupported File Format",
-                f'"{filename}" is not supported by GLM-OCR. Upload PNG, JPG, or JPEG scans.',
-                "Convert the document to PNG/JPG and re-upload.",
+                f'"{filename}" is not supported. Upload PNG, JPG, JPEG, or PDF files.',
+                "Convert the document to PNG/JPG/PDF and re-upload.",
             )
         if len(raw_bytes) == 0:
             raise PipelineError(
                 "validation",
                 "Invalid Empty Document",
                 f'"{filename}" is 0 bytes and cannot be processed.',
-                "Select a valid non-empty image file.",
+                "Select a valid non-empty file.",
             )
         if len(raw_bytes) > self.MAX_FILE_SIZE_BYTES:
             raise PipelineError(
                 "validation",
                 "File Exceeds Size Limit",
                 f'"{filename}" exceeds the 15 MB limit.',
-                "Compress or resize the scan under 15 MB.",
+                "Compress or resize the file under 15 MB.",
             )
         return {
             "valid": True,
@@ -63,8 +142,8 @@ class ClaimProcessingPipeline:
         }
 
     # 02. OCR & Information Extraction
-    def extract_ocr(self, raw_bytes: bytes, filename: str) -> str:
-        image_b64 = base64.b64encode(raw_bytes).decode("utf-8")
+    def extract_ocr(self, image_bytes: bytes, filename: str) -> str:
+        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
         try:
             text = call_glm_ocr("Text Recognition:", image_b64).strip()
         except Exception as exc:
@@ -85,9 +164,9 @@ class ClaimProcessingPipeline:
 
     # 03. Evidence Structuring
     def structure_evidence(
-        self, raw_bytes: bytes, unstructured_text: str, filename: str
+        self, image_bytes: bytes, unstructured_text: str, filename: str
     ) -> dict[str, Any]:
-        image_b64 = base64.b64encode(raw_bytes).decode("utf-8")
+        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
         structured_prompt = (
             "Extract the claim form data into the JSON schema using the image and OCR text.\n"
             "Rules:\n"
@@ -296,28 +375,122 @@ class ClaimProcessingPipeline:
         ]
         return clauses, policy_match
 
-    # 05. Fraud Risk Assessment
-    def assess_fraud_risk(
-        self, fields: dict[str, Any], policy_match: dict[str, Any]
+    # 04b. Damage Cost Evaluation (YOLO)
+    def evaluate_damage_costs(
+        self, damage_photos: list[tuple[str, bytes]]
     ) -> dict[str, Any]:
-        indicators: list[dict[str, Any]] = []
-        score = 8
+        if not damage_photos:
+            return {
+                "damages": {},
+                "estimated_costs_dh": {},
+                "total_estimated_cost_dh": 0,
+                "details": {
+                    "number_of_images": 0,
+                    "detected_instances": {},
+                },
+                "unavailableReason": "No vehicle damage photos were provided in this claim.",
+            }
 
-        if fields.get("permis_expire"):
-            score += 35
+        estimator, err = self._get_damage_estimator()
+        if estimator is None:
+            return {
+                "damages": {},
+                "estimated_costs_dh": {},
+                "total_estimated_cost_dh": 0,
+                "details": {
+                    "number_of_images": len(damage_photos),
+                    "detected_instances": {},
+                },
+                "unavailableReason": err or "DamageCostEstimator unavailable.",
+            }
+
+        arrays: list[np.ndarray] = []
+        for _, raw_bytes in damage_photos:
+            arrays.append(_image_bytes_to_bgr_array(raw_bytes))
+
+        result = estimator.evaluate(arrays)
+        return result
+
+    def _detect_damages_for_photo(self, photo_path: str) -> list[dict[str, Any]]:
+        """Adapter for fraud_detection.detecter_dommages using the YOLO model."""
+        estimator, _ = self._get_damage_estimator()
+        if estimator is None:
+            return []
+        raw_bytes = Path(photo_path).read_bytes()
+        img_bgr = _image_bytes_to_bgr_array(raw_bytes)
+        results = estimator.model.predict(
+            source=img_bgr,
+            conf=estimator.confidence_threshold,
+            verbose=False,
+        )
+        detections: list[dict[str, Any]] = []
+        for res in results:
+            if res.boxes is None:
+                continue
+            for box in res.boxes:
+                class_id = int(box.cls.item())
+                class_name = estimator.class_names[class_id]
+                conf = float(box.conf.item()) if box.conf is not None else 1.0
+                detections.append(
+                    {
+                        "type": class_name,
+                        "zone": None,
+                        "confiance": conf,
+                    }
+                )
+        return detections
+
+    # 05. Fraud Risk Assessment (using fraud_detector/fraud_detection.py + photo_info.py + YOLO)
+    def assess_fraud_risk(
+        self,
+        fields: dict[str, Any],
+        policy_match: dict[str, Any],
+        damage_photo_paths: list[str] | None = None,
+    ) -> dict[str, Any]:
+        from fraud_detector.fraud_detection import fraud_detection
+
+        meta_fn = None
+        try:
+            from fraud_detector.photo_info import analyze_photo
+
+            meta_fn = analyze_photo
+        except Exception:
+            meta_fn = None
+
+        estimator, _ = self._get_damage_estimator()
+        detect_fn = self._detect_damages_for_photo if estimator is not None else None
+
+        detector = fraud_detection(
+            extraire_metadonnees=meta_fn,
+            detecter_dommages=detect_fn,
+        )
+
+        photo_list = damage_photo_paths or []
+        fd_result = detector.analyser_claim(fields, photos=photo_list)
+
+        indicators: list[dict[str, Any]] = []
+        weight_map = detector.POIDS
+
+        for idx, c in enumerate(fd_result.get("contradictions", []), start=1):
+            c_type = c.get("type", "anomaly")
+            weight = weight_map.get(c_type, 0.4)
+            severity = "High" if weight >= 0.6 else ("Medium" if weight >= 0.4 else "Low")
+            champs = ", ".join(str(ch) for ch in c.get("champs", []))
             indicators.append(
                 {
-                    "id": "ind-expired-license",
-                    "title": "Expired Driver License",
-                    "severity": "High",
-                    "description": "Driver license validity date precedes the declared accident date.",
-                    "evidence": f"License {fields.get('num_permis') or 'N/A'} valid until {fields.get('validite_permis') or 'N/A'}",
-                    "confidence": 0.95,
+                    "id": f"ind-{idx}-{c_type}",
+                    "title": c_type.replace("_", " ").title(),
+                    "severity": severity,
+                    "description": c.get("detail", ""),
+                    "evidence": f"[{c.get('critere', 'formulaire')}] {champs or c.get('detail', '')}",
+                    "confidence": round(weight, 2),
                 }
             )
 
+        # Combine with registry check from base_assurance.csv
+        base_score = round(float(fd_result.get("score", 0.0)) * 100)
         if not policy_match.get("found"):
-            score += 20
+            base_score = min(100, base_score + 15)
             indicators.append(
                 {
                     "id": "ind-unmatched-policy",
@@ -330,7 +503,7 @@ class ClaimProcessingPipeline:
             )
 
         if fields.get("premiere_declaration") == "non":
-            score += 20
+            base_score = min(100, base_score + 15)
             indicators.append(
                 {
                     "id": "ind-repeat-decl",
@@ -342,32 +515,19 @@ class ClaimProcessingPipeline:
                 }
             )
 
-        if (
-            fields.get("appel_assistance") == "oui"
-            and not str(fields.get("assistance_precision") or "").strip()
-        ):
-            score += 12
-            indicators.append(
-                {
-                    "id": "ind-assistance-mismatch",
-                    "title": "Assistance Requested Without Provider",
-                    "severity": "Low",
-                    "description": "Assistance checkbox is marked oui without specifying a provider.",
-                    "evidence": 'appel_assistance = "oui", assistance_precision = ""',
-                    "confidence": 0.82,
-                }
-            )
-
-        score = min(100, score)
+        score = min(100, max(0, base_score))
         level = "High" if score >= 60 else ("Medium" if score >= 30 else "Low")
+
         return {
             "score": score,
             "level": level,
             "indicators": indicators,
+            "criteriaScores": fd_result.get("scores_par_critere", {}),
+            "alerts": fd_result.get("alertes", []),
             "summary": (
                 "No significant anomaly or fraud-risk indicators detected."
                 if not indicators
-                else f"{len(indicators)} risk indicator(s) flagged for verification. Indicators are signals, not proof of fraud."
+                else f"{len(indicators)} risk indicator(s) flagged across form, metadata, and CV checks. Indicators are signals, not proof of fraud."
             ),
         }
 
@@ -403,6 +563,10 @@ class ClaimProcessingPipeline:
         ).strip():
             contradictions.append('Assistance requested ("oui") without provider name.')
 
+        for ind in fraud_analysis.get("indicators", []):
+            if ind.get("id") not in {"ind-unmatched-policy", "ind-repeat-decl"}:
+                contradictions.append(f"{ind['title']}: {ind['description']}")
+
         if not policy_match.get("found"):
             human_reasons.append("Policy number / plate not matched in base_assurance.csv.")
         if fields.get("conducteur_blesse") == "oui" or fields.get("autres_blesses") == "oui":
@@ -412,7 +576,11 @@ class ClaimProcessingPipeline:
         if missing_docs:
             human_reasons.append(f"Missing supporting document(s): {', '.join(missing_docs)}.")
         if contradictions:
-            human_reasons.append("Contradictory form entries require manual verification.")
+            human_reasons.append("Contradictory form or photo evidence requires manual verification.")
+        if fraud_analysis.get("score", 0) >= 30:
+            human_reasons.append(
+                f"Fraud risk score {fraud_analysis['score']}/100 ({fraud_analysis['level']})."
+            )
 
         if fields.get("permis_expire") or fields.get("ivresse") == "oui":
             status = "NOT COVERED"
@@ -459,63 +627,183 @@ class ClaimProcessingPipeline:
         }
 
     def run(self, filename: str, mime_type: str, raw_bytes: bytes) -> dict[str, Any]:
-        now_iso = datetime.now(timezone.utc).isoformat()
-        claim_id = f"CLM-{datetime.now(timezone.utc).strftime('%H%M%S')}"
+        return self.run_bundle(
+            [{"filename": filename, "mimeType": mime_type, "rawBytes": raw_bytes}]
+        )
 
-        self.validate_document(filename, mime_type, raw_bytes)
+    def run_bundle(
+        self,
+        files: list[dict[str, Any]],
+        folder_name: str | None = None,
+    ) -> dict[str, Any]:
+        if not files:
+            raise PipelineError(
+                "validation",
+                "No Files Provided",
+                "The uploaded claim folder contains no files.",
+                "Select a claim folder with img_xxxx.png and damage photos.",
+            )
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        claim_id = f"CLM-{datetime.now(timezone.utc).strftime('%H%M%S%f')[:9]}"
+        claim_dir = CLAIMS_FILES_DIR / claim_id
+        claim_dir.mkdir(parents=True, exist_ok=True)
+
+        for f in files:
+            self.validate_document(f["filename"], f["mimeType"], f["rawBytes"])
+
+        # Separate declaration scans (img_xxxx.png / img_xxxx.pdf) from damage photos
+        declaration_files = [
+            f for f in files if DECLARATION_PATTERN.match(Path(f["filename"]).name)
+        ]
+        if not declaration_files:
+            # Fallback: treat first file as declaration if no img_xxxx.* found
+            declaration_files = [files[0]]
+            damage_files = files[1:]
+        else:
+            decl_names = {Path(f["filename"]).name for f in declaration_files}
+            damage_files = [
+                f for f in files if Path(f["filename"]).name not in decl_names
+            ]
+
+        documents: list[dict[str, Any]] = []
+        ocr_inputs: list[tuple[str, bytes]] = []
+
+        # Process declaration files: transform img_xxxx.png -> img_xxxx.pdf
+        for idx, df in enumerate(declaration_files, start=1):
+            orig_name = Path(df["filename"]).name
+            raw_bytes: bytes = df["rawBytes"]
+
+            if IMAGE_TO_PDF_PATTERN.match(orig_name):
+                pdf_name = f"{Path(orig_name).stem}.pdf"
+                pdf_bytes = convert_image_bytes_to_pdf(raw_bytes)
+                (claim_dir / pdf_name).write_bytes(pdf_bytes)
+                ocr_inputs.append((pdf_name, raw_bytes))
+                documents.append(
+                    {
+                        "id": f"doc-{claim_id}-decl-{idx}",
+                        "name": pdf_name,
+                        "originalName": orig_name,
+                        "role": "declaration",
+                        "mimeType": "application/pdf",
+                        "size": len(pdf_bytes),
+                        "status": "processed",
+                        "previewUrl": f"/api/files/{claim_id}/{pdf_name}",
+                        "convertedFrom": orig_name,
+                    }
+                )
+            elif orig_name.lower().endswith(".pdf"):
+                (claim_dir / orig_name).write_bytes(raw_bytes)
+                png_bytes = render_pdf_first_page_to_png(raw_bytes)
+                ocr_inputs.append((orig_name, png_bytes))
+                documents.append(
+                    {
+                        "id": f"doc-{claim_id}-decl-{idx}",
+                        "name": orig_name,
+                        "role": "declaration",
+                        "mimeType": "application/pdf",
+                        "size": len(raw_bytes),
+                        "status": "processed",
+                        "previewUrl": f"/api/files/{claim_id}/{orig_name}",
+                    }
+                )
+            else:
+                (claim_dir / orig_name).write_bytes(raw_bytes)
+                ocr_inputs.append((orig_name, raw_bytes))
+                documents.append(
+                    {
+                        "id": f"doc-{claim_id}-decl-{idx}",
+                        "name": orig_name,
+                        "role": "declaration",
+                        "mimeType": df["mimeType"],
+                        "size": len(raw_bytes),
+                        "status": "processed",
+                        "previewUrl": f"/api/files/{claim_id}/{orig_name}",
+                    }
+                )
+
+        # Save damage photos to disk so EXIF/photo_info & YOLO can read them by path
+        damage_photos: list[tuple[str, bytes]] = []
+        damage_photo_paths: list[str] = []
+        for idx, pf in enumerate(damage_files, start=1):
+            pname = Path(pf["filename"]).name
+            pbytes: bytes = pf["rawBytes"]
+            ppath = claim_dir / pname
+            ppath.write_bytes(pbytes)
+            damage_photos.append((pname, pbytes))
+            damage_photo_paths.append(str(ppath))
+            documents.append(
+                {
+                    "id": f"doc-{claim_id}-dmg-{idx}",
+                    "name": pname,
+                    "role": "damage_photo",
+                    "mimeType": pf["mimeType"],
+                    "size": len(pbytes),
+                    "status": "processed",
+                    "previewUrl": f"/api/files/{claim_id}/{pname}",
+                }
+            )
+
         self.db.append_activity(
             {
                 "id": f"evt-{claim_id}-up",
                 "claimId": claim_id,
                 "type": "uploaded",
-                "title": "Document uploaded",
-                "description": f"{filename} validated for processing.",
+                "title": "Claim folder ingested",
+                "description": (
+                    f"{folder_name or 'Upload'}: {len(declaration_files)} declaration(s) "
+                    f"(img_xxxx converted to PDF), {len(damage_photos)} damage photo(s)."
+                ),
                 "timestamp": now_iso,
             }
         )
 
-        raw_ocr_text = self.extract_ocr(raw_bytes, filename)
+        # Run GLM-OCR on primary declaration
+        primary_doc_name, primary_img_bytes = ocr_inputs[0]
+        raw_ocr_text = self.extract_ocr(primary_img_bytes, primary_doc_name)
+        documents[0]["ocrText"] = raw_ocr_text
+
         self.db.append_activity(
             {
                 "id": f"evt-{claim_id}-ocr",
                 "claimId": claim_id,
                 "type": "ocr_completed",
                 "title": "OCR extraction completed",
-                "description": f"GLM-OCR extracted {len(raw_ocr_text)} characters from {filename}.",
+                "description": f"GLM-OCR extracted {len(raw_ocr_text)} characters from {primary_doc_name}.",
                 "timestamp": datetime.now(timezone.utc).isoformat(),
             }
         )
 
-        structured = self.structure_evidence(raw_bytes, raw_ocr_text, filename)
+        structured = self.structure_evidence(
+            primary_img_bytes, raw_ocr_text, primary_doc_name
+        )
         fields = structured["fields"]
 
         policy_clauses, policy_match = self.identify_policy_clauses(fields)
-        fraud_analysis = self.assess_fraud_risk(fields, policy_match)
-        decision = self.generate_decision(fields, policy_clauses, fraud_analysis, policy_match)
+        damage_evaluation = self.evaluate_damage_costs(damage_photos)
+        fraud_analysis = self.assess_fraud_risk(
+            fields, policy_match, damage_photo_paths=damage_photo_paths
+        )
+        decision = self.generate_decision(
+            fields, policy_clauses, fraud_analysis, policy_match
+        )
 
         claim_record: dict[str, Any] = {
             "id": claim_id,
             "claimId": claim_id,
+            "folderName": folder_name,
             "policyId": fields.get("num_police") or "POL-PENDING",
             "vehicleId": fields.get("immatriculation") or "VEH-PENDING",
             "submissionDate": now_iso,
             "source": "live-glm-ocr",
             "processingStatus": "Completed",
-            "documents": [
-                {
-                    "id": f"doc-{claim_id}",
-                    "name": filename,
-                    "mimeType": mime_type,
-                    "size": len(raw_bytes),
-                    "status": "processed",
-                    "ocrText": raw_ocr_text,
-                }
-            ],
+            "documents": documents,
             "rawOcrText": raw_ocr_text,
             "fields": fields,
             "extractedFields": structured["extractedFields"],
             "evidenceSnippets": structured["evidenceSnippets"],
             "policyClauses": policy_clauses,
+            "damageEvaluation": damage_evaluation,
             "fraudAnalysis": fraud_analysis,
             "decision": decision,
         }
@@ -527,23 +815,42 @@ class ClaimProcessingPipeline:
                 "claimId": claim_id,
                 "type": "decision_generated",
                 "title": f"Decision generated: {decision['status']}",
-                "description": f"{claim_id} ({fields.get('nom_prenom') or 'Unknown'}) saved to synthetic DB.",
+                "description": (
+                    f"{claim_id} ({fields.get('nom_prenom') or 'Unknown'}) — "
+                    f"Est. repair: {damage_evaluation.get('total_estimated_cost_dh', 0)} DH, "
+                    f"Fraud: {fraud_analysis['score']}/100."
+                ),
                 "timestamp": datetime.now(timezone.utc).isoformat(),
             }
         )
         return claim_record
 
-    def re_evaluate(self, claim_id: str, updated_fields: dict[str, Any]) -> dict[str, Any] | None:
+    def re_evaluate(
+        self, claim_id: str, updated_fields: dict[str, Any]
+    ) -> dict[str, Any] | None:
         existing = self.db.get_claim(claim_id)
         if existing is None:
             return None
 
         fields = {**existing.get("fields", {}), **updated_fields}
         policy_clauses, policy_match = self.identify_policy_clauses(fields)
-        fraud_analysis = self.assess_fraud_risk(fields, policy_match)
-        decision = self.generate_decision(fields, policy_clauses, fraud_analysis, policy_match)
 
-        # Update extractedFields values to reflect user verification
+        # Re-collect saved damage photo paths if available
+        claim_dir = CLAIMS_FILES_DIR / claim_id
+        damage_photo_paths: list[str] = []
+        for doc in existing.get("documents", []):
+            if doc.get("role") == "damage_photo":
+                p = claim_dir / doc["name"]
+                if p.is_file():
+                    damage_photo_paths.append(str(p))
+
+        fraud_analysis = self.assess_fraud_risk(
+            fields, policy_match, damage_photo_paths=damage_photo_paths
+        )
+        decision = self.generate_decision(
+            fields, policy_clauses, fraud_analysis, policy_match
+        )
+
         updated_extracted = []
         for item in existing.get("extractedFields", []):
             key = item.get("key")

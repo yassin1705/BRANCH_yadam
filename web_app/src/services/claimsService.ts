@@ -93,16 +93,29 @@ function fileToBase64(file: File): Promise<string> {
 }
 
 export async function processClaimFile(file: File): Promise<ClaimRecord> {
-  const contentBase64 = await fileToBase64(file)
+  return processClaimFolder([file])
+}
+
+export async function processClaimFolder(
+  files: File[],
+  folderName?: string
+): Promise<ClaimRecord> {
+  const encodedFiles = await Promise.all(
+    files.map(async (file) => ({
+      filename: file.name,
+      mimeType: file.type || 'image/png',
+      contentBase64: await fileToBase64(file),
+    }))
+  )
+
   let res: Response
   try {
-    res = await fetch(`${API_BASE_URL}/claims/process`, {
+    res = await fetch(`${API_BASE_URL}/claims/process-folder`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        filename: file.name,
-        mimeType: file.type || 'image/png',
-        contentBase64,
+        folderName,
+        files: encodedFiles,
       }),
       signal: AbortSignal.timeout(180_000),
     })
@@ -111,7 +124,7 @@ export async function processClaimFile(file: File): Promise<ClaimRecord> {
       throw new BackendApiError(
         'Processing Timeout',
         'Claim processing exceeded 180 seconds.',
-        'Retry with a single page or lower-resolution scan.',
+        'Retry with a single claim folder or lower-resolution scan.',
         'ocr'
       )
     }
