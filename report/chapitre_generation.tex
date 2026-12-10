@@ -1,0 +1,171 @@
+\chapter{Génération des déclarations de sinistre}
+\label{chap:generation}
+
+\section{Introduction}
+La mise au point d'un système d'analyse des déclarations de sinistre automobile nécessite
+un grand nombre de documents remplis et annotés. Les déclarations réelles contiennent des
+données personnelles et leur annotation manuelle est coûteuse. Nous avons donc développé,
+en Python, un générateur de déclarations synthétiques qui imite des formulaires remplis à
+la main et produit automatiquement la vérité terrain associée.
+
+\section{Création du document modèle}
+Nous avons d'abord créé un document modèle (\emph{template}) vierge de « Déclaration de
+sinistre auto-matériel » (figure~\ref{fig:template}). Ses champs sont identiques à ceux que
+l'on trouve sur les déclarations réelles, ce qui permet de reproduire fidèlement la
+structure des documents à traiter. Il mesure $982 \times 1180$ pixels et contient trois
+types d'éléments : des zones de texte, des cases à cocher et un schéma du véhicule pour
+indiquer les points de choc.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/template.png}
+  \caption{Document modèle vierge}
+  \label{fig:template}
+\end{figure}
+
+Le tableau~\ref{tab:champs} présente les champs renseignés par le générateur. La zone de
+signature, présente sur le modèle, n'est pas remplie.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Champs de la déclaration}
+  \label{tab:champs}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Rubrique} & \textbf{Champs} \\
+    \midrule
+    Information assuré & Nom et prénom, numéro de police, immatriculation, marque du véhicule,
+      téléphone de l'assuré, date de mise en circulation \\
+    Conducteur & Téléphone, numéro de permis, date de validité du permis \\
+    Circonstance de l'accident & Lieu, date et heure, nature du sinistre, points de choc \\
+    Intermédiaire & Première déclaration, mode de déclaration (intermédiaire ou directe) \\
+    Circonstances et causes & Récit libre de l'accident \\
+    Situation & Conducteur blessé, autres blessés, état d'ivresse, véhicule roulant \\
+    Pièces établies & Constat amiable, constat de police, PV, récépissé \\
+    Assistance & Appel à l'assistance et au remorquage, nom du prestataire \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Processus de génération}
+La génération d'une déclaration suit quatre étapes (figure~\ref{fig:pipeline}) :
+préparation des données, rendu manuscrit, dégradation de l'image et enregistrement des
+annotations.
+
+\begin{figure}[htbp]
+  \centering
+  \setlength{\fboxsep}{6pt}
+  \small
+  \fbox{Données} $\rightarrow$ \fbox{Rendu manuscrit} $\rightarrow$
+  \fbox{Dégradation} $\rightarrow$ \fbox{Image + annotations}
+  \caption{Chaîne de génération d'une déclaration}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Préparation des données}
+\paragraph{Informations de l'assuré.} Elles sont lues depuis un fichier CSV contenant les
+colonnes \emph{nom}, \emph{prénom}, \emph{numéro de police}, \emph{immatriculation},
+\emph{marque du véhicule}, \emph{téléphone} et \emph{date de mise en circulation}. Les
+lignes sont mélangées, puis réutilisées si le nombre d'images demandé dépasse le nombre
+d'assurés.
+
+\paragraph{Autres champs.} Les informations du conducteur et du sinistre sont générées
+aléatoirement à partir de listes (villes et voies marocaines, prestataires d'assistance) et
+de probabilités. La nature du sinistre est tirée selon la répartition du
+tableau~\ref{tab:natures}, choisie pour la simulation.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Répartition simulée des natures de sinistre}
+  \label{tab:natures}
+  \begin{tabular}{@{}lr@{\qquad}lr@{}}
+    \toprule
+    \textbf{Nature} & \textbf{\%} & \textbf{Nature} & \textbf{\%} \\
+    \midrule
+    Collision & 36 & Acte de vandalisme & 8 \\
+    Bris de glace & 15 & Vol & 8 \\
+    Cas fortuit & 12 & Renversement & 5 \\
+    Autres & 11 & Incendie & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Cohérence.} Les champs d'une même déclaration ne sont pas tirés indépendamment.
+Le récit est choisi parmi 29 modèles de texte liés à la nature du sinistre, et chaque modèle
+impose ses contraintes. Par exemple :
+\begin{itemize}
+  \item un récit mentionnant un choc à l'arrière impose le point de choc correspondant ;
+  \item un véhicule volé n'est ni roulant ni remorqué ;
+  \item un procès-verbal suppose un constat de police ;
+  \item un constat amiable n'est possible que pour une collision sans blessé ni ivresse ;
+  \item l'accident est postérieur à la mise en circulation et le permis est valide.
+\end{itemize}
+
+\subsection{Rendu de l'écriture manuscrite}
+Pour chaque formulaire, un « scripteur » virtuel est tiré au hasard et conservé sur tout le
+document. Il définit :
+\begin{itemize}
+  \item la police manuscrite, parmi sept polices Google Fonts, et sa taille ;
+  \item la couleur et l'épaisseur du stylo ;
+  \item l'inclinaison et l'irrégularité de l'écriture ;
+  \item la manière de cocher (croix, coche ou gribouillis) et de marquer les points de choc.
+\end{itemize}
+Le texte est écrit mot par mot avec de légères variations de position et de rotation. La
+taille est réduite lorsqu'un texte dépasse son champ, et le récit est réparti sur trois
+lignes au maximum. La figure~\ref{fig:exemple}(a) montre un résultat.
+
+\subsection{Simulation des conditions d'acquisition}
+Afin de se rapprocher des documents reçus en pratique, trois niveaux de dégradation sont
+appliqués : aucun (30~\% des images), numérisation (50~\%) et photographie (20~\%). Selon le
+niveau, l'image subit une rotation, une déformation de perspective, un éclairage inégal, du
+bruit, du flou et une compression JPEG. Les boîtes englobantes sont transformées en
+conséquence.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/exemple_rempli.jpg}
+    \caption{Sans dégradation}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/exemple_photo.jpg}
+    \caption{Simulation d'une photographie}
+  \end{subfigure}
+  \caption{Exemple de déclaration générée (données fictives)}
+  \label{fig:exemple}
+\end{figure}
+
+\subsection{Données produites}
+Le générateur prend en paramètres le fichier CSV, le nombre d'images, la probabilité de
+fraude, la graine aléatoire (pour la reproductibilité), la résolution et le type de
+dégradation. Par défaut, les images mesurent $1964 \times 2360$ pixels. Les sorties sont
+décrites dans le tableau~\ref{tab:sorties}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sorties du générateur}
+  \label{tab:sorties}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Fichier} & \textbf{Contenu} \\
+    \midrule
+    \texttt{images/} & Formulaires remplis au format PNG \\
+    \texttt{labels/} & Un fichier JSON par image : valeurs des champs, boîtes englobantes,
+      scripteur et dégradation appliquée \\
+    \texttt{annotations.jsonl} & Ensemble des annotations, une ligne par image \\
+    \texttt{fraude.csv} & Nom de chaque image et indication de fraude (oui/non) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Génération de documents frauduleux}
+Le générateur peut aussi produire des déclarations frauduleuses : avec une probabilité
+fixée par l'utilisateur, il introduit volontairement des contradictions dans une déclaration
+cohérente. La nature de ces contradictions et leur génération sont détaillées dans le
+chapitre consacré à la détection de fraude.
+
+\section{Conclusion}
+Ce générateur fournit un jeu de données annoté, reproductible et de taille paramétrable.
+Ces données restent synthétiques : les polices manuscrites ne reproduisent pas toute la
+variabilité d'une écriture réelle, et les performances mesurées sur ces images devront être
+confirmées sur des documents réels.

@@ -1,0 +1,239 @@
+\chapter{Détection des fraudes}
+\label{chap:fraude}
+
+\section{Introduction}
+Une fraude à l'assurance automobile se manifeste souvent par des incohérences : entre les
+champs d'une déclaration, entre la déclaration et les photos fournies, ou entre ces photos
+elles-mêmes. Ce chapitre présente la génération des déclarations frauduleuses, puis le
+module de détection, qui attribue à chaque dossier un score de suspicion accompagné
+d'explications. Ce score sert à orienter la vérification par un gestionnaire ; il ne
+constitue pas une preuve de fraude.
+
+\section{Génération de déclarations frauduleuses}
+Le générateur présenté au chapitre~\ref{chap:generation} produit d'abord une déclaration
+cohérente. Avec une probabilité $p$ fixée par l'utilisateur, il y injecte ensuite des
+contradictions : une seule dans 75~\% des cas, deux dans 25~\% des cas. Les combinaisons où
+une contradiction en annulerait une autre sont exclues. Le tableau~\ref{tab:injections}
+présente les dix contradictions injectées.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contradictions injectées par le générateur}
+  \label{tab:injections}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}X@{}}
+    \toprule
+    \textbf{Contradiction} & \textbf{Exemple} \\
+    \midrule
+    Permis expiré & Validité antérieure à la date de l'accident \\
+    Accident avant la mise en circulation & Véhicule accidenté avant d'être en service \\
+    Nature incompatible avec le récit & Case « Vol » cochée, récit d'incendie \\
+    Point de choc incompatible avec le récit & Récit « à l'arrière », choc coché à l'avant \\
+    Case incompatible avec le récit & Plainte mentionnée, constat de police « non » \\
+    Procès-verbal sans constat de police & PV « oui », constat de police « non » \\
+    Constat amiable sans tiers & Constat amiable sans collision \\
+    Prestataire sans appel & Prestataire indiqué, appel « non » \\
+    Véhicule roulant et remorqué & Véhicule roulant avec appel au remorquage \\
+    Véhicule volé mais présent & Vol déclaré, véhicule roulant \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Chaque image est enregistrée dans le fichier \texttt{fraude.csv} avec son étiquette
+(frauduleuse ou non). Les types de contradictions injectées sont conservés dans les
+annotations, ce qui permet d'évaluer la détection type par type.
+
+\section{Architecture du module de détection}
+La détection repose sur la classe \texttt{fraud\_detection}. Elle reçoit les champs de la
+déclaration au format JSON, extraits en amont du document PDF ou image, ainsi que les
+photos des dégâts. Quatre critères sont analysés (figure~\ref{fig:architecture}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    bloc/.style={draw, rounded corners, align=center, minimum height=1cm, text width=3.2cm, font=\small},
+    fleche/.style={->, >=stealth}]
+    \node[bloc] (form) at (0,3) {Déclaration (JSON)};
+    \node[bloc] (photos) at (0,0) {Photos des dégâts};
+    \node[bloc] (coh) at (5,3) {Cohérence du formulaire};
+    \node[bloc] (meta) at (5,1.5) {Métadonnées};
+    \node[bloc] (web) at (5,0) {Recherche sur internet};
+    \node[bloc] (dom) at (5,-1.5) {Détection des dommages};
+    \node[bloc] (score) at (10,0.75) {Score final et explications};
+    \draw[fleche] (form.east) -- (coh.west);
+    \draw[fleche] (photos.east) -- (meta.west);
+    \draw[fleche] (photos.east) -- (web.west);
+    \draw[fleche] (photos.east) -- (dom.west);
+    \draw[fleche] (coh.east) -- (score.west);
+    \draw[fleche] (meta.east) -- (score.west);
+    \draw[fleche] (web.east) -- (score.west);
+    \draw[fleche] (dom.east) -- (score.west);
+  \end{tikzpicture}
+  \caption{Architecture de la détection de fraude}
+  \label{fig:architecture}
+\end{figure}
+
+Les trois critères portant sur les photos s'appuient sur des fonctions externes fournies à
+la classe. Un critère dont la fonction est absente ou échoue est déclaré « non évalué » et
+n'intervient pas dans le score. La comparaison avec la déclaration (lieu, date, nature,
+points de choc) utilise les champs du formulaire.
+
+\section{Critères d'analyse}
+Chaque contradiction possède un poids compris entre 0 et 1, qui traduit sa gravité.
+
+\subsection{Cohérence du formulaire}
+Des règles métier comparent les dates et les cases cochées (tableau~\ref{tab:regles}). Le
+récit de l'accident est analysé par recherche de mots-clés, qui indiquent la nature du
+sinistre, les zones touchées et la mention d'un constat ou d'une plainte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contradictions détectées dans le formulaire}
+  \label{tab:regles}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Contradiction} & \textbf{Poids} \\
+    \midrule
+    Accident avant la mise en circulation & 0,90 \\
+    Véhicule volé mais présent & 0,80 \\
+    Nature incompatible avec le récit & 0,70 \\
+    Permis expiré & 0,60 \\
+    Point de choc incompatible avec le récit & 0,55 \\
+    Case incompatible avec le récit & 0,55 \\
+    Blessés ou ivresse sans constat de police & 0,50 \\
+    Constat amiable sans tiers & 0,50 \\
+    Procès-verbal ou récépissé sans constat de police & 0,45 \\
+    Constat amiable avec blessés ou ivresse & 0,40 \\
+    Véhicule roulant et remorqué & 0,40 \\
+    Prestataire indiqué sans appel & 0,35 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Les données absentes, illisibles ou douteuses, souvent dues à une erreur d'extraction,
+sont signalées sous forme d'alertes sans augmenter le score.
+
+\subsection{Métadonnées des photos}
+Le module \texttt{photo\_info.py} extrait de chaque photo sa date, sa latitude, sa longitude
+et sa ville. Ces informations sont comparées à la déclaration, puis les photos d'un même
+dossier sont comparées entre elles (tableau~\ref{tab:meta}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contrôles sur les métadonnées}
+  \label{tab:meta}
+  \begin{tabularx}{\textwidth}{@{}Xc@{}}
+    \toprule
+    \textbf{Anomalie} & \textbf{Poids} \\
+    \midrule
+    Photo prise avant l'accident déclaré & 0,85 \\
+    Ville de la photo différente du lieu déclaré & 0,35 \\
+    Plus de 24 heures d'écart entre les photos & 0,35 \\
+    Plus de 5 km entre les lieux de prise de vue & 0,35 \\
+    Photo prise plus de 7 jours après l'accident & 0,20 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les seuils sont paramétrables. L'absence de métadonnées, fréquente après un envoi par
+messagerie, n'est pas pénalisée.
+
+\subsection{Recherche de la photo sur internet}
+Ce critère vise les photos reprises du web au lieu d'avoir été prises par l'assuré. Une
+correspondance exacte reçoit un poids de 0,90 et une correspondance partielle un poids de
+0,50. Une fonction fondée sur le service \emph{Web Detection} de Google Cloud Vision est
+prévue dans le module ; elle n'a pas encore été testée avec des appels réels. Son usage
+implique l'envoi des photos à un service externe, ce qui doit respecter les règles de
+protection des données personnelles.
+
+\subsection{Détection des dommages}
+Les photos sont destinées à être analysées par un modèle de vision par ordinateur, qui
+retourne pour chaque dommage son type, sa zone et un indice de confiance. Les détections
+dont la confiance est inférieure à 0,5 sont ignorées. Trois anomalies sont recherchées :
+aucun dommage visible (0,65), dommage incompatible avec la nature déclarée (0,55) et dommage
+sur une zone non déclarée (0,40). Ce critère n'est pas appliqué aux déclarations de vol.
+L'interface est en place ; les performances dépendront du modèle intégré.
+
+\section{Calcul du score}
+Le score d'un critère $c$ combine les poids $w_i$ des contradictions qu'il a détectées :
+\begin{equation}
+  S_c = 1 - \prod_{i} (1 - w_i)
+\end{equation}
+Le score final combine les critères évalués, chacun avec un coefficient d'importance
+$\alpha_c$ (0,90 pour le formulaire, 0,85 pour les métadonnées, 1 pour la recherche sur
+internet et 0,80 pour les dommages) :
+\begin{equation}
+  S = 1 - \prod_{c} (1 - \alpha_c S_c)
+\end{equation}
+Chaque nouvelle contradiction augmente ainsi le score, qui reste compris entre 0 et 1. La
+fraude est suspectée à partir d'un seuil de 0,30 par défaut.
+
+\section{Résultats retournés et exemple}
+La classe retourne le score, le niveau de suspicion, la mention de fraude suspectée, le
+nombre d'occurrences par type, la liste expliquée des contradictions, les alertes et le
+score de chaque critère.
+
+Considérons une déclaration de cas fortuit avec constat amiable, blessés, ivresse et un
+véhicule roulant mais remorqué, accompagnée de deux photos aux métadonnées simulées, dont
+l'une est antérieure de huit jours à l'accident. Le tableau~\ref{tab:exemple} détaille le
+résultat.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exemple de calcul du score}
+  \label{tab:exemple}
+  \begin{tabularx}{\textwidth}{@{}lXc@{}}
+    \toprule
+    \textbf{Critère} & \textbf{Contradictions (poids)} & $S_c$ \\
+    \midrule
+    Formulaire & Constat amiable sans tiers (0,50), constat amiable avec blessés ou ivresse
+      (0,40), véhicule roulant et remorqué (0,40) & 0,820 \\
+    Métadonnées & Photo antérieure à l'accident (0,85), photos trop éloignées dans le temps
+      (0,35) & 0,902 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Le score final vaut
+$S = 1 - (1 - 0{,}90 \times 0{,}820)(1 - 0{,}85 \times 0{,}902) \approx 0{,}939$, soit un
+niveau de suspicion élevé.
+
+\section{Évaluation}
+Les règles du formulaire ont été évaluées sur 60\,000 déclarations générées, analysées
+avant puis après l'injection de contradictions. L'évaluation porte directement sur les
+champs, sans étape d'extraction depuis l'image.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats sur données synthétiques}
+  \label{tab:evaluation}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Mesure} & \textbf{Résultat} \\
+    \midrule
+    Déclarations cohérentes signalées à tort & 0 sur 60\,000 \\
+    Déclarations frauduleuses non signalées & 0 sur 60\,000 \\
+    Contradictions injectées retrouvées & 100~\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ces résultats vérifient que l'implémentation respecte les règles, mais ne mesurent pas la
+performance réelle : le générateur et le détecteur partagent les mêmes règles et les mêmes
+formulations. Les critères portant sur les photos n'ont été testés qu'avec des réponses
+simulées.
+
+\section{Limites et perspectives}
+\begin{itemize}
+  \item Les poids et le seuil ont été fixés manuellement et doivent être calibrés sur des
+    dossiers réels.
+  \item L'analyse du récit par mots-clés est sensible aux reformulations et aux erreurs
+    d'extraction.
+  \item Une photo prise ailleurs ou plus tard, par exemple au garage, peut être légitime.
+  \item Parmi les évolutions possibles : détecter la réutilisation d'une même photo dans
+    plusieurs dossiers et analyser le récit avec un modèle de langage.
+\end{itemize}
+
+\section{Conclusion}
+Le module de détection combine la cohérence de la déclaration et l'analyse des photos en un
+score explicable : chaque point de suspicion est rattaché à une contradiction précise. La
+prochaine étape consiste à le valider, de bout en bout, sur des dossiers réels.

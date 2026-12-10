@@ -1,0 +1,68 @@
+\chapter{Détection des dommages et estimation des coûts}
+\label{chap:dommages}
+
+\section{Analyse des photographies}
+
+Les photographies de dégâts sont sauvegardées dans le dossier du sinistre puis converties
+en tableaux d'images pour le modèle de vision. Elles sont également transmises au détecteur
+de fraude afin de comparer les dégâts visibles avec la déclaration et les métadonnées
+disponibles.
+
+\section{Modèle YOLO}
+
+Le composant \texttt{DamageCostEstimator} charge le modèle
+\texttt{models/yolov11-seg-cardd.pt}. Pour chaque image, YOLO retourne les boîtes détectées,
+la classe du dommage et sa confiance. Les détections dont la confiance est inférieure à
+0,25 sont ignorées par l'estimateur. Les classes tarifées dans le prototype sont :
+
+\begin{itemize}
+  \item \texttt{dent} ;
+  \item \texttt{scratch} ;
+  \item \texttt{crack} ;
+  \item \texttt{glass shatter} ;
+  \item \texttt{lamp broken} ;
+  \item \texttt{tire flat}.
+\end{itemize}
+
+Pour chaque classe, le système conserve le nombre d'instances détectées et un indicateur
+binaire de présence du dommage. Les classes produites par le modèle mais absentes du
+barème sont ignorées pour le calcul tarifaire.
+
+\section{Estimation du coût}
+
+Le coût est estimé à partir d'un barème local exprimé en dirhams marocains :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Barème indicatif utilisé par le prototype}
+  \label{tab:damage-prices}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Dommage} & \textbf{Coût indicatif (DH)} \\
+    \midrule
+    Dent & 800 \\
+    Scratch & 500 \\
+    Crack & 1\,200 \\
+    Glass shatter & 1\,800 \\
+    Lamp broken & 1\,500 \\
+    Tire flat & 400 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le résultat comprend les dommages détectés, le coût par classe, le coût total, le nombre
+d'images analysées et le nombre d'instances détectées. Le résultat global reçoit une preuve
+stable telle que \texttt{ev-image-damage-summary}; chaque classe détectée reçoit également
+son propre identifiant.
+
+\section{Indisponibilité du modèle et cas dégradés}
+
+L'estimation ne bloque pas la conservation du dossier lorsque le modèle YOLO est absent ou
+ne peut pas être chargé. Le pipeline retourne alors un coût nul, le nombre de photographies
+reçues et un champ \texttt{unavailableReason} expliquant l'indisponibilité. De même, un
+dossier sans photographie retourne une estimation vide et une alerte explicite.
+
+Cette distinction est importante pour la décision : une analyse de dommage indisponible ne
+doit pas être interprétée comme l'absence de dommage. Le dossier peut être orienté vers une
+revue humaine et la limitation est enregistrée dans les preuves produites.
+

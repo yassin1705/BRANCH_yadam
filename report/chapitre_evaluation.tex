@@ -1,0 +1,72 @@
+\chapter{Évaluation sur les cas synthétiques officiels}
+\label{chap:evaluation-officielle}
+
+\section{Protocole}
+
+L'évaluation officielle utilise les quatre dossiers structurés du jeu synthétique fourni
+avec le dépôt. Pour chaque dossier, le résultat obtenu est comparé à la
+décision attendue, au routage attendu, au niveau de risque de fraude et aux citations
+contractuelles obligatoires. Un test de perturbation modifie également le premier dossier
+en remplaçant la collision par une défaillance mécanique afin de vérifier que la décision
+de couverture change comme prévu.
+
+Cet évaluateur vérifie les règles déterministes appliquées aux données structurées. Il
+n'exécute pas l'OCR ni le modèle YOLO ; les résultats ci-dessous ne constituent donc pas
+une mesure de la performance de ces deux modèles.
+
+\section{Résultats des quatre dossiers}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats obtenus sur les quatre cas synthétiques officiels}
+  \label{tab:official-cases}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}lXXXclc@{}}
+    \toprule
+    \textbf{Cas} & \textbf{Attendu} & \textbf{Obtenu} & \textbf{Routage} &
+    \textbf{Score} & \textbf{Citations} & \textbf{Résultat} \\
+    \midrule
+    CLM-SYN-001 & Couvert & Couvert & Automatique & 0,12 & C-01, C-05 & Réussi \\
+    CLM-SYN-002 & Indéterminé & Indéterminé & Revue humaine & 0,00 & C-03 & Réussi \\
+    CLM-SYN-003 & Indéterminé & Indéterminé & Revue fraude & 0,90 & C-01, C-04 & Réussi \\
+    CLM-SYN-004 & Non couvert & Non couvert & Automatique & 0,05 & C-02 & Réussi \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les quatre dossiers produisent la décision et le routage attendus. Le deuxième cas est
+envoyé en revue humaine en raison d'une pièce importante manquante. Le troisième est envoyé
+en revue fraude avec un score élevé, sans être présenté comme une fraude certaine. Le
+quatrième est refusé avec la citation de la clause d'exclusion correspondante.
+
+\section{Indicateurs synthétiques}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des indicateurs de l'évaluation officielle}
+  \label{tab:official-metrics}
+  \begin{tabularx}{0.85\textwidth}{@{}Xr@{}}
+    \toprule
+    \textbf{Indicateur} & \textbf{Résultat} \\
+    \midrule
+    Exactitude des décisions & 4/4, soit 100~\% \\
+    Exactitude du routage & 4/4, soit 100~\% \\
+    Contrôles des citations obligatoires & 4/4, soit 100~\% \\
+    Taux de revue humaine ou fraude & 2/4, soit 50~\% \\
+    Test de perturbation & Réussi \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Le test de perturbation transforme le cas \texttt{CLM-SYN-001} en défaillance mécanique.
+Le système retourne alors \emph{not covered} avec un routage automatique, conformément à
+la clause d'exclusion attendue.
+
+\section{Interprétation}
+
+Ces résultats montrent que les règles de décision, de routage et de citation sont
+cohérentes avec les sorties attendues sur les quatre dossiers officiels. La taille réduite
+de l'échantillon ne permet toutefois pas de généraliser l'exactitude de 100~\% à des
+dossiers réels. Une évaluation de bout en bout doit également mesurer les erreurs d'OCR,
+les performances du modèle de dommages, la latence et les faux positifs de fraude.

@@ -1,0 +1,73 @@
+\chapter{Acquisition des dossiers et extraction OCR}
+\label{chap:ingestion-ocr}
+
+\section{Validation du dossier entrant}
+
+Le point d'entrée du système est un dossier contenant une déclaration et, lorsque cela est
+possible, une ou plusieurs photographies des dégâts. Le backend accepte les formats PNG,
+JPG, JPEG et PDF. Chaque fichier est vérifié avant son traitement : extension autorisée,
+taille non nulle et taille maximale de 15~Mo.
+
+Les fichiers dont le nom suit le motif 	exttt{img\_xxxx} sont considérés comme des
+déclarations. Les autres fichiers sont traités comme des photographies de dégâts. Si aucun
+nom ne suit ce motif, le premier fichier est utilisé comme déclaration et les fichiers
+restants comme pièces photographiques. Cette règle permet de traiter aussi bien les dossiers
+générés que les dossiers chargés manuellement.
+
+\section{Normalisation des documents}
+
+Les déclarations PNG ou JPEG sont converties en un PDF monopage afin de conserver un format
+document commun dans le dossier traité. Lorsqu'une déclaration est déjà au format PDF, sa
+première page est rendue en image pour les étapes de vision et d'OCR. Les originaux, les
+versions converties et les URLs de prévisualisation sont conservés dans le registre du
+dossier.
+
+Cette normalisation sépare le format de stockage du format nécessaire au modèle : le PDF est
+conservé comme document de référence, tandis qu'une image est transmise au moteur OCR.
+
+\section{Extraction GLM-OCR}
+
+L'image de la déclaration est encodée en base64 puis envoyée au modèle local
+\texttt{glm-ocr} exécuté par Ollama. Une première requête extrait le texte brut. Une seconde
+requête utilise ce texte et l'image pour produire un objet JSON conforme au schéma des
+champs de déclaration.
+
+En cas d'échec d'Ollama, de réponse vide ou de JSON invalide, le pipeline arrête l'étape
+concernée et retourne une erreur explicite avec une action de récupération. Le texte OCR
+brut est conservé afin qu'un opérateur puisse comprendre l'origine d'une extraction
+incorrecte.
+
+\section{Les 29 champs structurés}
+
+Le résultat structuré contient exactement 29 champs regroupés en quatre catégories :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Catégories des champs extraits}
+  \label{tab:ocr-fields}
+  \begin{tabularx}{\textwidth}{@{}lXc@{}}
+    \toprule
+    \textbf{Catégorie} & \textbf{Exemples de champs} & \textbf{Nombre} \\
+    \midrule
+    Assuré et conducteur & Nom, numéro de police, téléphone, permis et validité & 7 \\
+    Véhicule & Immatriculation, marque, date de mise en circulation, état roulant & 4 \\
+    Accident & Date, lieu, nature, zones d'impact, circonstances & 5 \\
+    Déclaration et pièces & Première déclaration, blessures, ivresse, constats, assistance et remorquage & 13 \\
+    \midrule
+    \textbf{Total} & \textbf{Schéma de déclaration automobile} & \textbf{29} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Chaque champ est accompagné d'un statut : \emph{extracted}, \emph{missing},
+\emph{uncertain} ou \emph{contradictory}. Les champs obligatoires absents reçoivent une
+alerte. Une valeur vide n'est donc pas interprétée comme une réponse négative.
+
+\section{Sortie vers les étapes suivantes}
+
+Les champs structurés sont transmis en parallèle à la vérification de la police, au
+détecteur de fraude et au moteur d'estimation des dommages. Les résultats sont ensuite
+regroupés dans l'\emph{EvidenceStore}. Cette organisation permet de conserver à la fois le
+texte original, les valeurs extraites, les incertitudes et les conclusions produites par
+les modules spécialisés.
+

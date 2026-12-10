@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries YADAM\par}
+  \vspace{0.5cm}
+  {\large Automated and Explainable Automobile Claim Assessment\par}
+  \vspace{2cm}
+
+  \begin{tabular}{>{\bfseries}p{0.30\textwidth}p{0.55\textwidth}}
+    Team name & YADAM \\
+    \midrule
+    Group member & Yassine Mokhass \\
+    Email & y.mokhass@edu.umi.ac.ma \\
+    Group member & Adam Khald \\
+    Email & ad.khald@edu.umi.ac.ma \\
+  \end{tabular}
+
+  \vfill
+  {\large HackShield Graduate Hackathon 2026\par}
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapitre_overview}
+\input{chapitre_ingestion_ocr}
+\input{chapitre_politique}
+\input{chapitre_dommages}
+\input{chapitre_evidence}
+\input{chapitre_interface}
+\input{chapitre_generation}
+\input{chapitre_fraude}
+\input{chapitre_evaluation}
+\input{chapitre_limites}
+
+\end{document}

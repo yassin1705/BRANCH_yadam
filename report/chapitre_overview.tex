@@ -1,0 +1,112 @@
+\chapter{Exigences et vue d'ensemble du système}
+\label{chap:overview}
+
+\section{Objectif du projet}
+
+YADAM est un prototype destiné à automatiser la première évaluation des dossiers de
+sinistre automobile. Le système assiste le gestionnaire en traitant une déclaration et
+les photographies des dommages associés, en identifiant les incohérences, en estimant les
+coûts de réparation et en produisant une recommandation explicable.
+
+Le système est un outil d'aide à la décision et non un mécanisme autonome d'acceptation
+des sinistres. La validation finale reste sous la responsabilité d'un gestionnaire habilité.
+
+\section{Exigences fonctionnelles}
+
+Le prototype doit être capable de :
+
+\begin{itemize}
+  \item accepter une déclaration de sinistre aux formats PDF, PNG, JPG ou JPEG ;
+  \item accepter une ou plusieurs photographies du véhicule endommagé ;
+  \item valider les fichiers transmis et identifier la déclaration et les photographies ;
+  \item extraire le texte et les champs structurés de la déclaration par OCR ;
+  \item vérifier la police et le véhicule dans le registre local d'assurance ;
+  \item détecter les contradictions et les signaux de risque de fraude dans la déclaration
+    et les photographies ;
+  \item détecter les dommages visibles et estimer les coûts de réparation lorsque le modèle
+    de vision est disponible ;
+  \item enregistrer chaque résultat avec un identifiant de preuve traçable ;
+  \item retourner une décision \emph{COVERED}, \emph{NOT COVERED} ou
+    \emph{HUMAN REVIEW} ;
+  \item exposer le résultat dans l'interface web et par l'API backend.
+\end{itemize}
+
+\section{Exigences non fonctionnelles}
+
+Le prototype est conçu pour être explicable, reproductible et robuste face aux entrées
+incomplètes. Les valeurs manquantes ou illisibles doivent être signalées sous forme
+d'alertes et ne doivent pas être considérées silencieusement comme valides. Les scores de
+fraude sont des indicateurs de contrôle et ne doivent pas être présentés comme des preuves
+de fraude. Le pipeline conserve également la source de chaque résultat afin qu'un
+gestionnaire puisse vérifier les éléments ayant conduit à la décision.
+
+\section{Flux de traitement de bout en bout}
+
+La séquence complète de traitement est la suivante :
+
+\begin{center}
+  \fbox{Dépôt} $\rightarrow$ \fbox{Validation} $\rightarrow$ \fbox{OCR et extraction}
+  $\rightarrow$ \fbox{Contrôle de la police} $\rightarrow$
+  \fbox{Analyse fraude et dommages} $\rightarrow$ \fbox{EvidenceStore}
+  $\rightarrow$ \fbox{Décision}
+\end{center}
+
+Le backend sépare d'abord la déclaration des photographies de dommages. Les déclarations
+au format image sont converties en PDF, et la première page d'une déclaration PDF est
+rendue sous forme d'image lorsque l'OCR l'exige. Les champs structurés alimentent ensuite
+les composants de contrôle de la police, de détection de fraude et de décision. Les
+photographies sont transmises au détecteur de fraude et, lorsqu'il est disponible, au
+modèle YOLO d'estimation des dommages et des coûts.
+
+\section{Architecture du système}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    bloc/.style={draw, rounded corners, align=center, minimum height=0.9cm,
+                 text width=3.0cm, font=\small},
+    fleche/.style={->, >=stealth}]
+    \node[bloc] (upload) at (0,0) {Dossier de sinistre\\déclaration + photos};
+    \node[bloc] (extract) at (4,0) {Validation\\OCR + champs structurés};
+    \node[bloc] (analysis) at (8,0) {Analyse de la police,\\de la fraude et des dommages};
+    \node[bloc] (evidence) at (12,0) {EvidenceStore\\identifiants stables};
+    \node[bloc] (decision) at (16,0) {Décision explicable\\et revue humaine};
+    \draw[fleche] (upload) -- (extract);
+    \draw[fleche] (extract) -- (analysis);
+    \draw[fleche] (analysis) -- (evidence);
+    \draw[fleche] (evidence) -- (decision);
+  \end{tikzpicture}%
+  }
+  \caption{Architecture générale du prototype YADAM}
+  \label{fig:system-architecture}
+\end{figure}
+
+\section{Principaux composants}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Principaux composants du système}
+  \label{tab:components}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Composant} & \textbf{Responsabilité} \\
+    \midrule
+    Pipeline backend & Coordonne la validation, l'OCR, l'extraction, les analyses, les preuves et les décisions. \\
+    GLM-OCR & Extrait le texte de la déclaration et les 29 champs structurés. \\
+    Registre des polices & Recherche le numéro de police et l'immatriculation dans \texttt{base\_assurance.csv}. \\
+    Détecteur de fraude & Applique des règles explicables de cohérence du formulaire, des métadonnées et des dommages. \\
+    Estimateur de dommages & Utilise le modèle YOLO pour détecter les dommages et estimer les coûts de réparation. \\
+    EvidenceStore & Valide les preuves et fournit des identifiants stables aux éléments utilisés par la décision. \\
+    Interface web & Transmet les dossiers et affiche les champs extraits, les analyses et les décisions. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Sorties de décision}
+
+Le moteur de décision combine la vérification de la police, les documents manquants, les
+contradictions et les indicateurs de risque de fraude. Chaque décision contient des
+identifiants qui renvoient au champ extrait, au résultat de police, au signal de fraude ou
+au résultat d'analyse des dommages correspondant. Ce mécanisme établit un lien vérifiable
+entre les documents entrants et la recommandation produite.

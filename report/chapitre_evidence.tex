@@ -1,0 +1,78 @@
+\chapter{EvidenceStore et explicabilité}
+\label{chap:evidence}
+
+\section{Objectif de traçabilité}
+
+Une décision de sinistre doit pouvoir être vérifiée par un gestionnaire. Le système ne
+conserve donc pas uniquement un score ou une conclusion textuelle : il construit un
+\emph{EvidenceStore} qui relie chaque conclusion à une source, à un niveau de confiance et
+à des attributs structurés.
+
+L'\emph{EvidenceStore} est créé après l'extraction, l'analyse de la police, la détection de
+fraude et l'estimation des dommages. Il est validé avant l'enregistrement du dossier dans
+la base locale.
+
+\section{Schéma d'une preuve}
+
+Chaque élément de preuve contient les propriétés suivantes :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Structure d'un élément EvidenceStore}
+  \label{tab:evidence-fields}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Propriété} & \textbf{Rôle} \\
+    \midrule
+    \texttt{evidence\_id} & Identifiant stable utilisé dans les décisions et les citations. \\
+    \texttt{source\_type} & Type de source : formulaire, image, PDF, audio ou contrat. \\
+    \texttt{source\_ref} & Localisation de la source ou du fragment utilisé. \\
+    \texttt{claim} & Conclusion lisible associée à la source. \\
+    \texttt{confidence} & Confiance numérique comprise entre 0 et 1. \\
+    \texttt{attributes} & Valeurs structurées complémentaires et métadonnées. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Le document complet contient également le score de fraude normalisé et un objet de
+cohérence indiquant si le dossier est \emph{consistent}, \emph{ambiguous} ou
+\emph{inconsistent}. Le contrat JSON correspondant est conservé dans
+\texttt{contracts/evidence-store.schema.json}.
+
+\section{Identifiants stables}
+
+Les identifiants sont construits à partir de la catégorie et du rôle de la preuve. Ils ne
+dépendent pas du texte affiché dans l'interface :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exemples d'identifiants stables}
+  \label{tab:evidence-ids}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Identifiant} & \textbf{Résultat référencé} \\
+    \midrule
+    \texttt{ev-form-num-police} & Numéro de police extrait \\
+    \texttt{ev-contract-cg-auto-01} & Évaluation d'une clause de police \\
+    \texttt{ev-image-damage-summary} & Résumé de l'estimation des dommages \\
+    \texttt{ev-fraud-ind-unmatched-policy} & Signal de police non retrouvée \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Chaque champ extrait, chaque résultat de clause, chaque signal de fraude et chaque résultat
+de dommage reçoit un identifiant. Le validateur rejette les identifiants dupliqués ou qui
+ne respectent pas le motif canonique \texttt{ev-...}.
+
+\section{Lien entre preuve et décision}
+
+Les décisions contiennent les références \texttt{supportingEvidence} et \texttt{evidenceIds}.
+Ces champs contiennent des identifiants et non une reformulation libre de la preuve. Pour
+retrouver une explication, l'interface recherche l'identifiant dans la liste
+\texttt{evidences} puis affiche la source, la conclusion, la confiance et les attributs.
+
+Le score de fraude conserve également la liste des identifiants de signaux dans
+\texttt{fraud.signals}. Ainsi, un gestionnaire peut distinguer une anomalie de formulaire,
+une observation photographique et une clause contractuelle. Une preuve manquante est
+signalée comme telle et ne doit pas être présentée comme une preuve de fraude.
+

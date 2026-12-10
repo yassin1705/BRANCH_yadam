@@ -1,0 +1,93 @@
+\chapter{Moteur de décision et interface web}
+\label{chap:interface}
+
+\section{Moteur de décision}
+
+Le moteur rassemble les sorties des étapes précédentes : champs structurés, vérification de
+la police, documents manquants, contradictions, score de fraude et coût estimé. Il produit
+une décision lisible ainsi qu'une orientation opérationnelle.
+
+Les trois décisions principales sont :
+
+\begin{itemize}
+  \item \textbf{COVERED} : les éléments disponibles ne présentent pas de blocage de
+    couverture ;
+  \item \textbf{NOT COVERED} : une exclusion explicite, comme un permis expiré ou une
+    nature de sinistre non couverte, est identifiée ;
+  \item \textbf{HUMAN REVIEW} : le dossier est incomplet, ambigu ou contradictoire et doit
+    être vérifié par un gestionnaire.
+\end{itemize}
+
+La décision est complétée par trois champs explicites :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Champs opérationnels de la décision}
+  \label{tab:decision-fields}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Champ} & \textbf{Signification} \\
+    \midrule
+    \texttt{route} & \texttt{automatic}, \texttt{human\_review} ou \texttt{fraud\_review}. \\
+    \texttt{confidence} & Confiance bornée entre 0 et 1, diminuée par les pièces manquantes et les contradictions. \\
+    \texttt{needs\_human\_review} & Booléen indiquant si un traitement humain est obligatoire. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Une revue humaine ordinaire est utilisée pour les informations manquantes ou les cas
+ambigus. Une route \texttt{fraud\_review} est utilisée lorsque le score de fraude dépasse
+le seuil de risque élevé. Une décision \texttt{NOT COVERED} reste automatique lorsqu'elle
+repose sur une exclusion déterministe, mais elle conserve ses preuves et son avertissement
+pour contrôle.
+
+\section{API backend}
+
+Le serveur Python expose une API HTTP locale. Les principaux endpoints sont :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Endpoints utilisés par l'interface}
+  \label{tab:api}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Utilisation} \\
+    \midrule
+    GET & \texttt{/api/health} & Vérifier l'état du backend. \\
+    GET & \texttt{/api/claims} & Lister les dossiers enregistrés. \\
+    GET & \texttt{/api/claims/\{claim\_id\}} & Consulter un dossier complet. \\
+    GET & \texttt{/api/activity} & Consulter les événements de traitement. \\
+    POST & \texttt{/api/claims/process-folder} & Envoyer une déclaration et ses photographies. \\
+    PUT & \texttt{/api/claims/\{claim\_id\}} & Corriger des champs et réévaluer le dossier. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'endpoint principal reçoit les fichiers encodés par le frontend, exécute la chaîne de
+traitement et retourne un objet \texttt{ClaimRecord}. Celui-ci contient les documents, le
+texte OCR, les champs extraits, les clauses, les dommages, la fraude, l'\emph{EvidenceStore}
+et la décision.
+
+\section{Parcours dans l'interface}
+
+L'interface React/Vite guide l'utilisateur à travers les étapes suivantes :
+
+\begin{enumerate}
+  \item sélection d'un dossier de déclaration et de photographies ;
+  \item affichage de la progression de validation, OCR, structuration, analyse et décision ;
+  \item consultation des champs extraits et correction par le formulaire de vérification ;
+  \item consultation des clauses, du coût des dommages et des indicateurs de fraude ;
+  \item affichage du statut, de la route, de la confiance et de la recommandation finale.
+\end{enumerate}
+
+La correction d'un champ déclenche une réévaluation backend. Les nouveaux résultats et le
+nouvel \emph{EvidenceStore} sont enregistrés afin que la décision affichée corresponde aux
+valeurs vérifiées par l'opérateur.
+
+\section{Gestion humaine et limites}
+
+L'interface présente la revue humaine comme une étape normale du traitement, et non comme
+une erreur du système. Les cas incomplets, les contradictions et les scores de fraude
+élevés sont ainsi visibles avec leurs raisons et leurs preuves. Le système ne remplace pas
+la validation finale par un gestionnaire habilité.
+

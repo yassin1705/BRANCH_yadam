@@ -1,0 +1,63 @@
+\chapter{Analyse de la police et des clauses contractuelles}
+\label{chap:politique}
+
+\section{Vérification du registre}
+
+Le numéro de police et l'immatriculation extraits du formulaire sont normalisés puis
+comparés au fichier local \texttt{base\_assurance.csv}. La recherche tente d'abord une
+correspondance par numéro de police, puis une correspondance par immatriculation. Le
+résultat indique si le dossier est trouvé, le mode de correspondance utilisé et la ligne
+du registre associée.
+
+Une absence de correspondance ne constitue pas une preuve de fraude. Elle déclenche une
+vérification humaine et produit une preuve contractuelle indiquant que le registre n'a pas
+pu confirmer l'identité du contrat.
+
+\section{Règles de couverture}
+
+Le pipeline évalue plusieurs règles déterministes :
+
+\begin{itemize}
+  \item validité du permis à la date du sinistre ;
+  \item exclusion liée à l'ivresse ou à l'état d'imprégnation ;
+  \item cohérence entre la nature du sinistre et la garantie sollicitée ;
+  \item nécessité d'un procès-verbal ou d'un récépissé pour certains sinistres ;
+  \item présence d'une correspondance entre la police et le véhicule.
+\end{itemize}
+
+Chaque règle retourne une évaluation comprenant un code, un titre, une applicabilité, une
+explication et une référence de source. Les états possibles sont \emph{Applicable},
+\emph{Not Applicable} et \emph{Requires Verification}.
+
+\section{Logique de décision}
+
+Les règles de police sont combinées avec les documents manquants, les contradictions et le
+score de fraude. Une licence expirée ou une déclaration d'ivresse peut conduire à
+\emph{NOT COVERED}. Un dossier incomplet, une police non retrouvée, une blessure ou une
+contradiction conduit à \emph{HUMAN REVIEW}. En l'absence de blocage, le dossier peut être
+classé \emph{COVERED}.
+
+La décision contient désormais trois informations explicites :
+
+\begin{itemize}
+  \item \texttt{route} : \texttt{automatic}, \texttt{human\_review} ou
+    \texttt{fraud\_review} ;
+  \item \texttt{confidence} : confiance bornée entre 0 et 1 ;
+  \item \texttt{needs\_human\_review} : indicateur booléen dérivé de la route.
+\end{itemize}
+
+La route \texttt{fraud\_review} est utilisée lorsqu'un dossier nécessitant une revue
+humaine présente un score de fraude élevé. Elle évite de confondre une pièce manquante avec
+un signal de fraude.
+
+\section{Citations et traçabilité}
+
+Chaque évaluation de clause reçoit un identifiant stable dans l'\emph{EvidenceStore}, par
+exemple \texttt{ev-contract-cg-auto-01}. La décision référence ces identifiants dans ses
+champs \texttt{supportingEvidence} et \texttt{evidenceIds}. Le registre, les champs
+extraits, les signaux de fraude et les résultats de dommages suivent le même mécanisme.
+
+La version actuelle utilise un ensemble de règles contractuelles déterministes et conserve
+la référence de la source. Le contrat synthétique fourni avec les cas de test peut être
+utilisé comme base de comparaison et de validation des citations.
+

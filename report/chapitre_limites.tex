@@ -1,0 +1,100 @@
+\chapter{Limites, risques et conditions d'utilisation}
+\label{chap:limites}
+
+\section{Erreurs d'OCR et qualité des documents}
+
+La qualité de l'extraction dépend fortement de la lisibilité de la déclaration. Une écriture
+manuscrite dense, une photographie inclinée, un éclairage insuffisant ou une case cochée
+partiellement peuvent produire une valeur erronée ou manquante. Le système conserve le texte
+OCR brut, le statut de chaque champ et les alertes de qualité, mais il ne peut pas garantir
+la correction d'une valeur difficile à lire.
+
+Les champs absents ou incertains ne doivent pas être interprétés comme des réponses
+négatives. Ils doivent déclencher une vérification humaine ou une nouvelle capture du
+document. Cette règle limite le risque de refus automatique fondé sur une mauvaise
+extraction.
+
+\section{Latence et disponibilité des modèles}
+
+L'OCR GLM et l'estimation YOLO sont exécutés localement. Sur une machine sans accélérateur
+GPU, le traitement peut prendre plusieurs minutes et la latence varie selon la résolution
+du document, le nombre de photographies et la mémoire disponible. Le démarrage d'Ollama et
+le chargement du modèle YOLO ajoutent également un coût initial.
+
+Le pipeline traite explicitement l'indisponibilité des modèles : une erreur Ollama arrête
+l'étape OCR avec un message de récupération, tandis qu'un modèle YOLO absent produit une
+évaluation de dommages marquée \texttt{unavailableReason}. Une estimation indisponible ne
+doit jamais être présentée comme une absence de dommage.
+
+\section{Limites des données synthétiques}
+
+Les déclarations générées permettent de contrôler les champs, les annotations et les
+contradictions injectées. Elles ne représentent toutefois pas toute la diversité des
+documents réels : styles d'écriture, langues, qualité des scans, cadrage, usure du papier et
+formulations des assurés.
+
+Les résultats obtenus sur les cas synthétiques mesurent surtout la conformité entre les
+règles du générateur et celles du détecteur. Ils ne constituent pas une estimation directe
+de la performance sur des sinistres réels. Une validation séparée sur des documents
+anonymisés et représentatifs serait nécessaire avant toute utilisation opérationnelle.
+
+\section{Limites du score de fraude}
+
+Le score de fraude est un indicateur de risque et non une preuve de fraude. Le détecteur
+repose principalement sur des règles déterministes, des mots-clés du récit, des
+métadonnées photographiques et les sorties du modèle de vision. Une reformulation du récit,
+des métadonnées supprimées ou une photo prise légitimement dans un autre lieu peuvent
+produire un faux positif. À l'inverse, une contradiction non prévue par les règles peut ne
+pas être détectée.
+
+Les poids et les seuils doivent être calibrés sur des données annotées. Les exemples
+synthétiques doivent rester séparés des données utilisées pour le réglage final afin d'éviter
+une surestimation des performances. Les scores et leurs signaux sont donc présentés au
+gestionnaire avec leur source et leur confiance, sans accusation automatique.
+
+\section{Nécessité de la revue humaine}
+
+La revue humaine est obligatoire lorsque des champs essentiels sont manquants, lorsqu'une
+pièce importante n'est pas fournie, lorsqu'une contradiction est détectée, lorsqu'une
+police ne peut pas être retrouvée ou lorsque le score de fraude est élevé. Les routes
+\texttt{human\_review} et \texttt{fraud\_review} rendent ces cas explicites.
+
+Même une décision \texttt{COVERED} ou \texttt{NOT COVERED} reste une recommandation
+assistée par IA. La validation finale, l'interprétation du contrat et la communication avec
+l'assuré relèvent d'un gestionnaire habilité.
+
+\section{Coûts estimés}
+
+Deux notions de coût doivent être distinguées. Premièrement, le coût de réparation affiché
+par le prototype est une estimation métier en dirhams marocains, obtenue à partir du barème
+des classes YOLO. Il ne s'agit pas d'un devis professionnel et il ne prend pas en compte
+toutes les pièces, la main-d'œuvre, la TVA ou les différences entre ateliers.
+
+Deuxièmement, le coût d'exploitation du prototype est principalement local : il n'utilise
+pas d'API cloud payante par défaut. Le coût réel dépend donc de la machine, de l'électricité,
+du temps CPU/GPU et du stockage des documents. Pour une évaluation complète, chaque
+expérience doit mesurer la latence moyenne, la latence p95, la mémoire utilisée, le nombre
+de photographies et, si un fournisseur externe est activé, le coût par dossier.
+
+\section{Risques de déploiement}
+
+Avant un déploiement, il faudrait compléter les contrôles suivants :
+
+\begin{itemize}
+  \item anonymiser et protéger les documents et les images des assurés ;
+  \item ajouter une authentification et une gestion des droits ;
+  \item remplacer la persistance JSON par une base de données sécurisée ;
+  \item journaliser les corrections humaines et les versions des modèles ;
+  \item calibrer les seuils sur des données indépendantes ;
+  \item surveiller les erreurs, les faux positifs et les faux négatifs ;
+  \item conserver une procédure de reprise lorsque l'OCR ou un modèle est indisponible.
+\end{itemize}
+
+\section{Conclusion}
+
+YADAM doit être considéré comme un outil de triage et d'aide à la décision. Sa valeur
+principale est de réunir plusieurs modalités et de rendre les conclusions vérifiables ; sa
+limite principale est que les modèles et règles restent dépendants de la qualité des
+documents et des données de calibration. Toute décision à impact pour l'assuré doit donc
+rester révisable et soumise à une validation humaine.
+
