@@ -196,7 +196,7 @@ Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 A claim folder should contain one declaration and one or more damage photos:
 
 <p align="center">
-  <img src="declaration_generator/template.png" width="520" alt="Blank automobile claim declaration template">
+  <img src="readme_img.jpeg" width="520" alt="Blank automobile claim declaration template">
 </p>
 
 ```text
